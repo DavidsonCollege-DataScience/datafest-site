@@ -3,6 +3,7 @@ project:
   output-dir: docs
   render:
     - "*.qmd"
+    - "!sponsor-packet/"
   resources: 
     - "google324d494f65537ec9.html"
 

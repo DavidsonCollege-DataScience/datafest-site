@@ -1,0 +1,13 @@
+# Standalone project so the sponsor packet renders independently of the
+# website (the parent _quarto.yml only renders root-level *.qmd files).
+#   quarto render sponsor-packet/packet.qmd
+project:
+  type: default
+
+format:
+  typst:
+    papersize: us-letter
+    font-paths: [fonts]
+    template-partials:
+      - typst-template.typ
+      - typst-show.typ

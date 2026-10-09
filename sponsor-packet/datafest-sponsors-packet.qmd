@@ -1,0 +1,216 @@
+---
+title: "Sponsor DataFest 2027"
+subtitle: "A 48-hour data science competition at Davidson College"
+event-dates: "March 19–21, 2027  ·  Davidson, North Carolina"
+cover-image: "img/cover2-web.jpg"
+format: typst
+---
+
+<!--
+  Anything wrapped in #tbd[...] is a placeholder that still needs to be
+  confirmed. Set `show-tbd = false` in typst-template.typ to turn off the
+  yellow highlighting for the final version.
+-->
+
+# What is DataFest?
+
+```{=typst}
+#lede[DataFest is a weekend-long data analysis competition where teams of undergraduates get 48 hours to explore a large, complex, real-world dataset and uncover the stories hidden inside it.]
+```
+
+Created at UCLA in 2011 and now run by the **American Statistical Association (ASA)**, DataFest is held every spring at colleges and universities across the country. Every site gets the same dataset, which is kept secret until the opening kickoff. Davidson's event is hosted by the **Department of Data Science** and is open to students of every major, class year, and skill level. It is free for students, thanks entirely to our sponsors.
+
+At the end of the weekend, each team has a few minutes to present its findings to a panel of judges from industry and academia. Awards go to the best work in three categories: **Best Visualization**, **Best Use of External Data**, and **Best Insight**.
+
+```{=typst}
+#v(6pt)
+#grid(columns: (1fr, 1fr, 1fr, 1fr), column-gutter: 10pt,
+  stat[48][hours of hands-on analysis],
+  stat[#tbd[XX]][students participated in 2026],
+  stat[#tbd[XX]][majors represented],
+  stat[3][award categories judged by professionals],
+)
+#v(10pt)
+```
+
+## How the weekend works
+
+```{=typst}
+#grid(columns: (1fr, 1fr, 1fr), column-gutter: 18pt,
+  step[Friday][Kickoff & data reveal][Students meet sponsors, receive the secret dataset, and attend workshops that get them working with the data quickly.],
+  step[Saturday][Analysis & mentoring][Teams clean, model, and visualize the data. Mentors from sponsor companies circulate to answer questions and offer career advice.],
+  step[Sunday][Presentations & awards][Teams present their findings to a panel of judges. Sponsors help select the winners and present the awards.],
+)
+#v(14pt)
+#pullquote(
+  ["Another highlight was engaging with professionals and organizations such as Trane Technologies, Commence and Red Ventures. It was inspiring to see how data is used outside the classroom."],
+  [Eliezer Majambere '27],
+  [Bioinformatics major, DataFest 2026 participant],
+)
+#pagebreak()
+```
+
+# Why sponsor?
+
+```{=typst}
+#lede[Sponsoring DataFest puts your organization in the same room as some of Davidson's most curious, driven, and analytically minded students, and gives your team a meaningful way to invest in the next generation of data professionals.]
+#v(10pt)
+#grid(columns: (1fr, 1fr), column-gutter: 22pt, row-gutter: 20pt,
+  reason[01][Meet emerging talent][Get to know students as they tackle an open-ended, real-world problem under time pressure. You'll see how they think, collaborate, and communicate, which a résumé can't show you.],
+  reason[02][Engage your people][Your data scientists, analysts, and engineers can serve as mentors and judges. It is a hands-on, high-impact way to give back and to share how data work happens in practice.],
+  reason[03][Build your brand on campus][Your logo and name appear on event materials, T-shirts, and the DataFest website, and are recognized in front of students and faculty throughout the weekend.],
+  reason[04][Strengthen the community][Your support keeps DataFest free for every Davidson student and helps build the Charlotte region's pipeline of data-literate leaders.],
+)
+#v(18pt)
+```
+
+## Where your support goes
+
+```{=typst}
+#grid(columns: (1fr, 1fr, 1fr, 1fr), column-gutter: 10pt,
+  ..(
+    ([Meals & snacks], [Meals, coffee, and snacks for every participant all weekend]),
+    ([T-shirts & swag], [Event T-shirts carrying sponsor logos, name badges, and supplies]),
+    ([Prizes & awards], [Prizes for winning teams and raffles throughout the weekend]),
+    ([Speakers & workshops], [Guest speakers and hands-on workshops for participants]),
+  ).map(((t, b)) => block(width: 100%, inset: 10pt, fill: dc-gray1, radius: 2pt)[
+    #text(weight: 700, size: 9.5pt, t) \
+    #text(size: 8.5pt, fill: dc-gray-dark, b)
+  ])
+)
+#v(16pt)
+// rv-mentors.jpg is img/datafest2025_02.jpg pre-cropped to this frame's
+// 7:2.4 shape so that faces, not torsos, are in view
+#block(width: 100%, height: 2.4in, clip: true, radius: 2pt,
+  image("img/rv-mentors.jpg", width: 100%, height: 100%, fit: "cover",
+    alt: "Mentors from Red Ventures talk with Davidson students at DataFest 2025"))
+#v(-6pt)
+#text(size: 7.5pt, fill: dc-gray-dark)[Mentors from Red Ventures talk with Davidson students at DataFest 2025. Photo: Red Ventures.]
+#pagebreak()
+```
+
+# Sponsorship levels
+
+```{=typst}
+#lede[Choose the level of involvement that fits your goals. Every contribution goes directly to the student experience.]
+#v(10pt)
+#grid(columns: (1fr, 1fr, 1fr), column-gutter: 12pt,
+  tier-card("Bronze", [\$500], [Show your support], accent: dc-taupe, (
+    [Logo on the DataFest website and event signage],
+    [Recognition at the kickoff and awards ceremony],
+    [Social media thank-you from the department],
+  )),
+  tier-card("Silver", [\$1,000], [Get your team involved], accent: dc-gray10, (
+    [Everything in Bronze],
+    [Logo on the official DataFest T-shirt],
+    [Up to #tbd[2] employees as mentors or judges],
+    [Recruiting table at the Friday kickoff],
+  )),
+  tier-card("Gold", [\$2,500], [Make DataFest yours], accent: dc-red, featured: true, (
+    [Everything in Silver],
+    [Premier logo placement],
+    [Kickoff remarks or tech talk],
+    [Named award category],
+    [Up to #tbd[4] mentors or judges],
+    [Opt-in participant résumé book],
+  )),
+)
+#v(18pt)
+```
+
+## Benefits at a glance
+
+```{=typst}
+#let hdr(name, color) = align(center, text(font: display, weight: 800,
+  stretch: 125%, size: 8pt, tracking: 0.12em, fill: color, upper(name)))
+#table(
+  columns: (1fr, 0.9in, 0.9in, 0.9in),
+  inset: (x: 8pt, y: 7pt),
+  fill: (_, y) => if y > 0 and calc.even(y) { dc-gray1 },
+  align: (left + horizon, center + horizon, center + horizon, center + horizon),
+  table.header(
+    [], hdr("Bronze", dc-black), hdr("Silver", dc-black), hdr("Gold", dc-red),
+  ),
+  table.hline(stroke: 1pt + dc-black),
+  [Logo on website and event signage], yes, yes, yes,
+  [Recognition at kickoff and awards ceremony], yes, yes, yes,
+  [Social media thank-you], yes, yes, yes,
+  [Logo on official DataFest T-shirt], no, yes, yes,
+  [Employees as mentors or judges], no, [#tbd[2]], [#tbd[4]],
+  [Recruiting table at kickoff], no, yes, yes,
+  [Kickoff remarks or tech talk], no, no, yes,
+  [Named award category], no, no, yes,
+  [Opt-in participant résumé book #tbd[(confirm)]], no, no, yes,
+  table.hline(stroke: 0.5pt + dc-gray3),
+)
+#v(10pt)
+#block(width: 100%, inset: 12pt, fill: dc-sandstone, radius: 2pt)[
+  #text(weight: 700)[In-kind and custom sponsorships.]
+  We welcome contributions of meals, prizes, swag, and speakers, and we're happy to put together a package that fits your organization's goals. Contributions of any amount are recognized as a *Friend of DataFest*.
+]
+#pagebreak()
+```
+
+# Join us
+
+```{=typst}
+#lede[DataFest succeeds because of partners who share our belief that curious, capable students deserve real problems to solve and real professionals to learn from.]
+#v(12pt)
+```
+
+## Past sponsors
+
+```{=typst}
+#let logo(path, alt, h: 0.55in) = box(width: 100%, height: 0.8in,
+  align(center + horizon, image(path, width: 100%, height: h, fit: "contain", alt: alt)))
+#block(width: 100%, inset: (y: 14pt, x: 10pt), stroke: (y: 0.5pt + dc-gray3))[
+  #grid(columns: (1fr,) * 3, column-gutter: 36pt,
+    logo("img/RV-Logotype.png", "Red Ventures", h: 0.42in),
+    logo("img/commence_ai_logo_BIG.png", "Commence", h: 0.42in),
+    logo("img/trane-logo.png", "Trane Technologies", h: 0.42in),
+  )
+]
+#v(16pt)
+```
+
+## Next steps
+
+```{=typst}
+#grid(columns: (1fr, 1fr, 1fr), column-gutter: 18pt,
+  step[Step 1][Reach out][Contact us to talk through which level fits your goals, or to design a custom package.],
+  step[Step 2][Commit by #tbd[Feb. 1]][Confirm your sponsorship by #tbd[February 1, 2027] so your logo can go on the T-shirt and signage.],
+  step[Step 3][Join the weekend][We'll coordinate your mentors, judges, speakers, and recruiting table for March 19–21.],
+)
+#v(14pt)
+#grid(columns: (1fr, 1fr), column-gutter: 10pt,
+  ..(("img/presentation.jpg", "A DataFest team presents its findings to judges"),
+     ("img/award.jpg", "Winners of the Best Use of External Data award")).map(((p, a)) =>
+    block(width: 100%, height: 1.7in, clip: true, radius: 2pt,
+      image(p, width: 100%, height: 100%, fit: "cover", alt: a))))
+#v(-4pt)
+#text(size: 7.5pt, fill: dc-gray-dark)[Left: a team presents its findings to the judges. Right: winners of the 2026 Best Use of External Data award.]
+#v(10pt)
+#text(size: 9pt, fill: dc-gray-dark)[#tbd[Sponsorships are processed through Davidson College. Payment, invoicing, and tax-deductibility details to be confirmed.]]
+#v(1fr)
+#block(width: 100%, fill: dc-black, radius: 3pt, inset: 22pt)[
+  #set text(fill: white)
+  #grid(columns: (1fr, auto), column-gutter: 20pt, align: horizon,
+    [
+      #eyebrow(color: white)[Contact]
+      #v(2pt)
+      #text(font: serif, weight: 700, size: 20pt)[Pete Benbow]
+      #v(-8pt)
+      #text(size: 10pt, fill: dc-gray3)[James B. Duke Assistant Professor of the Practice \ Department of Data Science, Davidson College]
+      #v(4pt)
+      #text(size: 10pt)[
+        #link("mailto:pebenbow@davidson.edu")[#text(fill: white)[pebenbow\@davidson.edu]]
+        #h(6pt) · #h(6pt)
+        #link("https://go.davidson.edu/datafest")[#text(fill: white)[go.davidson.edu/datafest]]
+      ]
+    ],
+    block(width: 1.1in, height: 1.1in, fill: dc-red, radius: 2pt,
+      align(center + horizon, text(font: display, weight: 800, stretch: 125%,
+        size: 9pt, tracking: 0.08em, fill: white)[MARCH \ 19–21 \ 2027])),
+  )
+]
+```
