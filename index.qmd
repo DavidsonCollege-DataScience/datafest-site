@@ -69,10 +69,10 @@ accordion:
 
 [ASA DataFest {{< meta datafest.year >}} · Davidson College]{.df-kicker}
 
-# [Davidson's 48-hour]{.df-line} [data science competition]{.df-line .df-gradient-text} {.df-hero-title}
+# [Davidson's annual]{.df-line} [data science competition]{.df-line .df-gradient-text} {.df-hero-title}
 
 ::: {.df-hero-lede}
-Teams of students from every major and skill level dig into a large, real-world dataset, learn from industry mentors, and present what they find to a panel of judges.
+Teams of students get 48 hours to dig into a large, real-world dataset, learn from industry mentors, and present what they find to a panel of judges.
 :::
 
 ::: {.df-hero-facts}
