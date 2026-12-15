@@ -32,8 +32,6 @@ website:
   page-footer:
     left: |
       ASA DataFest at Davidson College · Department of Data Science
-    center: |
-      [![](img/davidson-wordmark-horizontal-lockup-white_sm.png){fig-alt="Davidson College" width="180"}](https://davidson.edu){target="_blank"}
     right: "Made with [Quarto](https://quarto.org)"
   # Registration announcement bar (every page). Each message shows until its
   # data-until time, then _includes/announcement.html swaps in the next one;

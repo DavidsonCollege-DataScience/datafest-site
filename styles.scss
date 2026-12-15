@@ -1501,6 +1501,9 @@ h1.df-hero-title {
   a { color: $df-text; }
   img { opacity: 0.85; transition: opacity .2s; &:hover { opacity: 1; } }
 }
+// Quarto keeps an empty center slot (a bare &nbsp;) that adds a blank row when
+// the footer stacks on phones; drop it while there's nothing in it
+.nav-footer-center:not(:has(*)) { display: none; }
 
 // =============================================================================
 // Blog posts and other article pages
