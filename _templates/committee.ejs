@@ -1,12 +1,12 @@
 ```{=html}
 <%
-  // Group people by `group` (Faculty, Staff, Students, in that order; any other
+  // Group people by `group` ("Faculty & Staff", then "Students"; any other
   // group name follows them). Groups with nobody in them aren't shown. Within a
   // group, people appear in the order they're listed in committee.yml.
-  const order = ["Faculty", "Staff", "Students"];
+  const order = ["Faculty & Staff", "Students"];
   const groups = [];
   for (const item of items) {
-    const label = item.group || "Faculty";
+    const label = item.group || "Faculty & Staff";
     let g = groups.find(x => x.label === label);
     if (!g) { g = { label, items: [] }; groups.push(g); }
     g.items.push(item);
@@ -23,6 +23,7 @@
       <li class="df-person" <%= metadataAttrs(item) %>>
         <div class="df-person-text">
           <h4 class="df-person-name"><%= item.title %></h4>
+          <% if (item.note) { %><p class="df-person-note"><%= item.note %></p><% } %>
           <% if (item.role) { %><p class="df-person-role"><%= item.role %></p><% } %>
           <% if (item.link || item.email) { %>
           <p class="df-person-links">

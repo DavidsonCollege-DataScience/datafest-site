@@ -21,7 +21,7 @@ Most yearly updates don't require touching the page layout:
 | Campus partners (Davidson departments and offices) | `partners.yml` (shown as text under the organizing committee) |
 | ASA credit | the *About* section of `index.qmd` |
 | Rotating testimonials | `testimonials.yml` |
-| Organizing committee | `committee.yml`. Give each person a `group` (Faculty, Staff or Students); groups always appear in that order, and a group with nobody in it is hidden. |
+| Organizing committee | `committee.yml`. Give each person a `group` ("Faculty & Staff" or Students) and, for faculty and staff, their department or office as `role`; groups always appear in that order, and a group with nobody in it is hidden. |
 | FAQ | `accordion:` block in the front matter of `index.qmd` |
 | Location and detailed schedule | the *The weekend* section of `index.qmd` (the previous year's schedule is commented out there, ready to adapt) |
 
