@@ -1,42 +1,35 @@
 ---
-title: "Davidson DataFest"
-subtitle: "48-hour Data Science Hackathon!"
+# `pagetitle` (rather than `title`) sets the browser tab and SEO title without
+# rendering a title block; the hero below is the page heading.
+pagetitle: "Davidson DataFest"
 description: "DataFest is a 48-hour data science hackathon at Davidson College where students of all skill levels analyze real-world data, compete for prizes, and network with industry sponsors."
+page-layout: custom
+anchor-sections: false
 format:
-  html: 
-    smooth-scroll: true
-    include-in-header:
-      - text: |
-          <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flipdown@0.3.2/dist/flipdown.min.css">
-          <script src="https://cdn.jsdelivr.net/npm/flipdown@0.3.2/dist/flipdown.min.js"></script>
+  html:
+    include-after-body: _includes/home-scripts.html
 filters:
   - accordion
-about:
-  id: hero-heading
-  template: jolla
-  image: img/datafest_davidson.png
-  image-shape: rectangle
-  image-width: 75%
-  image-title: "DataFest logo"
-  image-alt: "Official logo for Davidson College DataFest"
-  links:
-    - icon: calendar-check-fill
-      text: "March 19-21, 2027"
-    - icon: geo-alt-fill
-      text: "Davidson College, NC"
 listing:
   - id: sponsors-listing
-    type: grid
-    grid-columns: 3
-    image-placeholder: "img/datafest_davidson.png"
-    contents:
-      - sponsors.yaml
+    template: _templates/sponsors.ejs
+    contents: sponsors.yaml
+    sort: false
+  - id: testimonials-listing
+    template: _templates/testimonials.ejs
+    contents: testimonials.yml
+    sort: false
+  - id: committee-listing
+    template: _templates/committee.ejs
+    contents: committee.yml
+    sort: false
   - id: blog-listing
     type: grid
-    # feed: true
-    grid-columns: 2
-    max-items: 4
+    grid-columns: 3
+    max-items: 3
+    image-height: 220px
     sort: "date desc"
+    fields: [image, date, title, description, author]
     contents:
       - "blog/*.qmd"
 accordion:
@@ -53,32 +46,279 @@ accordion:
       body: "Yes! We will be raffling off prizes throughout the weekend, plus teams have the opportunity to win additional prizes under three award categories that will be judged on the final day of the competition: (1) Best Visualization, (2) Best Use of External Data, and (3) Best Insight."
 ---
 
-:::{#hero-heading}
-```{=html}
-<div id="flipdown" class="flipdown" style="display:none;"></div>
+<!-- =====================================================================
+     HERO: event details, registration, countdown
+     Dates, location, and the registration link come from `datafest:` in
+     _quarto.yml.
+     ===================================================================== -->
 
-<script>
-  const targetDate = new Date('2027-03-19T15:00:00-05:00');
-  const daysUntil = (targetDate - new Date()) / (1000 * 60 * 60 * 24);
-  if (daysUntil > 0 && daysUntil < 100) {
-    document.getElementById('flipdown').style.display = '';
-    new FlipDown(targetDate.getTime() / 1000).start();
-  }
-</script>
+:::::::: {#hero .df-hero}
+
+```{=html}
+<canvas class="df-hero-canvas" aria-hidden="true"></canvas>
+<div class="df-hero-glow" aria-hidden="true"></div>
+```
+
+::::::: {.df-container .df-hero-grid}
+
+:::::: {.df-hero-copy}
+
+[ASA DataFest {{< meta datafest.year >}} · Davidson College]{.df-kicker}
+
+# [Davidson's 48-hour]{.df-line} [data science competition]{.df-line .df-gradient-text} {.df-hero-title}
+
+::: {.df-hero-lede}
+Teams of students from every major and skill level dig into a large, real-world dataset, learn from industry mentors, and present what they find to a panel of judges.
+:::
+
+::: {.df-hero-facts}
+[[]{.bi .bi-calendar-event aria-hidden="true"} {{< meta datafest.dates >}}]{.df-fact}
+[[]{.bi .bi-geo-alt aria-hidden="true"} {{< meta datafest.location >}}]{.df-fact}
+[[]{.bi .bi-cup-hot aria-hidden="true"} Free, meals included]{.df-fact}
+:::
+
+::: {.df-hero-actions}
+[Register now [→]{aria-hidden="true"}]({{< meta datafest.register-url >}}){.df-btn .df-btn-primary}
+[Become a sponsor](#become-a-sponsor){.df-btn .df-btn-ghost}
+:::
+
+<!-- Countdown appears automatically when kickoff is less than 100 days away.
+     Update data-target each year (ISO 8601 with the UTC offset; March dates
+     after the DST switch are -04:00). -->
+```{=html}
+<div class="df-countdown" id="df-countdown" data-target="2027-03-19T16:00:00-04:00" hidden>
+  <span class="df-countdown-label">Kickoff in</span>
+  <div class="df-countdown-units" aria-hidden="true">
+    <div class="df-cd-unit"><span class="df-cd-num" data-unit="d">00</span><span class="df-cd-lab">days</span></div>
+    <div class="df-cd-unit"><span class="df-cd-num" data-unit="h">00</span><span class="df-cd-lab">hrs</span></div>
+    <div class="df-cd-unit"><span class="df-cd-num" data-unit="m">00</span><span class="df-cd-lab">min</span></div>
+    <div class="df-cd-unit"><span class="df-cd-num" data-unit="s">00</span><span class="df-cd-lab">sec</span></div>
+  </div>
+  <span class="visually-hidden" id="df-countdown-sr"></span>
+</div>
+```
+
+::::::
+
+:::::: {.df-hero-visual}
+```{=html}
+<div class="df-photo-card">
+  <img src="blog/img/datafest2026_groupphoto.jpg" width="1740" height="1305" fetchpriority="high"
+       alt="DataFest 2026 participants, mentors, and organizers pose together under brick arches on the Davidson College campus">
+  <div class="df-photo-badge">
+    <span class="df-photo-badge-num">35</span>
+    <span>students competed at<br>DataFest 2026</span>
+  </div>
+</div>
+```
+::::::
+
+:::::::
+
+::::::::
+
+<!-- =====================================================================
+     STATS
+     ===================================================================== -->
+
+::: {.df-stats-band}
+```{=html}
+<div class="df-container df-stats">
+  <div class="df-stat df-reveal"><span class="df-stat-num"><span data-count="48">48</span></span><span class="df-stat-label">hours of hands-on analysis</span></div>
+  <div class="df-stat df-reveal"><span class="df-stat-num"><span data-count="1">1</span></span><span class="df-stat-label">secret dataset, revealed at kickoff</span></div>
+  <div class="df-stat df-reveal"><span class="df-stat-num"><span data-count="3">3</span></span><span class="df-stat-label">award categories judged by pros</span></div>
+  <div class="df-stat df-reveal"><span class="df-stat-num">$<span data-count="0">0</span></span><span class="df-stat-label">to participate, meals included</span></div>
+</div>
 ```
 :::
 
-## What is DataFest? {#about}
+<!-- =====================================================================
+     SPONSORS  (logos come from sponsors.yaml)
+     ===================================================================== -->
+
+::::::: {#sponsors .df-section .df-section--sponsors}
+:::::: {.df-container}
+
+::: {.df-section-head .df-reveal}
+[Our sponsors]{.df-eyebrow}
+
+## Powered by partners who invest in curious students
+
+Their support keeps DataFest free for every student, and their people show up all weekend as mentors and judges.
+:::
+
+<!-- Update this label when the logo wall in sponsors.yaml switches over to
+     the new year's sponsors. -->
+::: {.df-wall-label .df-reveal}
+Thank you to our **DataFest 2026** sponsors
+:::
+
+::: {#sponsors-listing .df-reveal}
+:::
+
+::::: {#become-a-sponsor .df-sponsor-cta .df-reveal}
+
+:::: {.df-sponsor-cta-copy}
+[Sponsor DataFest {{< meta datafest.year >}}]{.df-eyebrow}
+
+### Meet tomorrow's data talent
+
+Put your organization in the room with some of Davidson's most curious, driven, and analytically minded students, and give your team a meaningful way to invest in the next generation of data professionals.
+
+[Get in touch [→]{aria-hidden="true"}](mailto:{{< meta datafest.contact-email >}}?subject=Sponsoring%20DataFest){.df-btn .df-btn-primary}
+::::
+
+:::: {.df-reasons}
+::: {.df-reason}
+[01]{.df-reason-num}
+
+#### Meet emerging talent
+See how students think, collaborate, and communicate under pressure, which a résumé can't show you.
+:::
+
+::: {.df-reason}
+[02]{.df-reason-num}
+
+#### Engage your people
+Your data scientists, analysts, and engineers can serve as mentors and judges.
+:::
+
+::: {.df-reason}
+[03]{.df-reason-num}
+
+#### Build your brand
+Your logo on event T-shirts, signage, and this website, recognized all weekend.
+:::
+
+::: {.df-reason}
+[04]{.df-reason-num}
+
+#### Strengthen the community
+Keep DataFest free and help grow the Charlotte region's pipeline of data-literate leaders.
+:::
+::::
+
+:::::
+
+::::::
+:::::::
+
+<!-- =====================================================================
+     TESTIMONIALS  (quotes come from testimonials.yml)
+     ===================================================================== -->
+
+::::: {#voices .df-section .df-section--voices}
+:::: {.df-container}
+
+::: {.df-section-head .df-section-head--center .df-reveal}
+[In their words]{.df-eyebrow}
+
+## What people say about DataFest
+:::
+
+::: {#testimonials-listing .df-reveal}
+:::
+
+::::
+:::::
+
+<!-- =====================================================================
+     ABOUT
+     ===================================================================== -->
+
+::::::: {#about .df-section}
+:::::: {.df-container .df-split}
+
+::::: {.df-split-main .df-reveal}
+[About]{.df-eyebrow}
+
+## What is DataFest?
 
 Brought to you by the American Statistical Association (ASA) and the Davidson College Department of Data Science, DataFest is a data analysis competition in which teams of students have 48 hours to analyze a large, complex dataset and find the stories hidden within. Hosted at colleges and universities across the country every spring, Davidson's own DataFest brings together students with mentors from the faculty and local companies, offering not only guidance and fellowship, but also networking and recruitment opportunities!
 
 At the end of the event, each team gets a few minutes to present their findings to a panel of judges, and prizes are given for the best work!
 
----
+::: {.df-included}
+[What's included]{.df-included-label}
 
-## Location {#location}
+[Free registration]{.df-pill} [Meals, snacks & coffee]{.df-pill} [Event T-shirt]{.df-pill} [Workshops]{.df-pill} [Prizes & raffles]{.df-pill}
+:::
+:::::
 
-DataFest 2027 location is TBD!
+::::: {.df-split-side .df-reveal}
+[The awards]{.df-eyebrow}
+
+:::: {.df-awards}
+::: {.df-award}
+[]{.bi .bi-bar-chart-line aria-hidden="true"}
+
+#### Best Visualization
+The clearest, most compelling picture of what the data says.
+:::
+
+::: {.df-award}
+[]{.bi .bi-diagram-3 aria-hidden="true"}
+
+#### Best Use of External Data
+Bringing in outside sources to deepen or challenge the story.
+:::
+
+::: {.df-award}
+[]{.bi .bi-lightbulb aria-hidden="true"}
+
+#### Best Insight
+The sharpest, most surprising takeaway from the dataset.
+:::
+::::
+:::::
+
+::::::
+:::::::
+
+<!-- =====================================================================
+     THE WEEKEND: schedule + location
+     ===================================================================== -->
+
+::::::: {#schedule .df-section .df-section--alt}
+:::::: {.df-container}
+
+::: {.df-section-head .df-reveal}
+[The weekend]{.df-eyebrow}
+
+## From kickoff to awards in 48 hours
+:::
+
+::::: {.df-timeline .df-reveal}
+::: {.df-day}
+[Friday]{.df-day-label}
+
+#### Kickoff & data reveal
+Meet the sponsors, get the secret dataset, join your team, and jump into workshops that get you working with the data fast.
+:::
+
+::: {.df-day}
+[Saturday]{.df-day-label}
+
+#### Analyze & get mentored
+Clean, model, and visualize. Mentors from sponsor companies circulate all day to answer questions and offer career advice.
+:::
+
+::: {.df-day}
+[Sunday]{.df-day-label}
+
+#### Present & win
+Pitch your findings to a panel of judges for Best Visualization, Best Use of External Data, and Best Insight.
+:::
+:::::
+
+::::: {.df-logistics}
+
+:::: {#location .df-card .df-reveal}
+[]{.bi .bi-geo-alt-fill .df-card-icon aria-hidden="true"}
+
+### Location
+
+DataFest {{< meta datafest.year >}} location is TBD! It will take place on the Davidson College campus in Davidson, NC.
 
 <!-- will be taking place in the Watson Life Sciences building on Davidson's campus. Limited parking is available in the Preyer lot, which is directly across the street at 226 Concord Rd, Davidson, NC 28036. Additional public parking is available along Concord Road.
 
@@ -87,14 +327,19 @@ DataFest 2027 location is TBD!
 ![Map showing DataFest parking locations](img/datafest_parking.png){.lightbox}
 
 ![Watson floorplan showing key DataFest locations](img/watson_floorplan.png){.lightbox} -->
+::::
 
----
+:::: {.df-card .df-reveal}
+[]{.bi .bi-clock-fill .df-card-icon aria-hidden="true"}
 
-## Schedule {#schedule}
+### Detailed schedule
 
-DataFest 2027 schedule is TBD!
+The hour-by-hour schedule for DataFest {{< meta datafest.year >}} is TBD! Check back closer to the event for workshop topics, meal times, and rooms.
 
-<!-- ::: {.callout-note appearance="minimal"}
+<!-- When the schedule is ready, replace the paragraph above with the
+     callouts below. They're styled for the dark theme.
+
+::: {.callout-note appearance="minimal"}
 
 ## Friday, March 20
 
@@ -142,25 +387,93 @@ DataFest 2027 schedule is TBD!
 | 3:30 - 4:00 PM | Attend the final ceremony where awards will be announced and a boatload of gratitude will be shared! | Dana 146 |
 
 ::: -->
+::::
 
----
+:::::
 
-## Frequently Asked Questions (FAQ) {#faq}
+::::::
+:::::::
 
+<!-- =====================================================================
+     FAQ
+     ===================================================================== -->
+
+::::: {#faq .df-section}
+:::: {.df-container .df-split .df-split--faq}
+
+::: {.df-split-main .df-reveal}
+[FAQ]{.df-eyebrow}
+
+## Frequently asked questions
+
+Still curious? Email [Pete Benbow](mailto:{{< meta datafest.contact-email >}}) and we'll get you an answer.
+:::
+
+::: {.df-split-side .df-reveal}
 {{< accordion faq >}}
-
----
-
-## Sponsors {#sponsors}
-
-::: {#sponsors-listing}
 :::
 
-Interested in sponsoring Davidson DataFest? Contact [Pete Benbow](mailto:pebenbow@davidson.edu) to get involved!
+::::
+:::::
 
----
+<!-- =====================================================================
+     BLOG
+     ===================================================================== -->
 
-## Blog {#blog}
+::::: {#blog .df-section .df-section--alt}
+:::: {.df-container}
 
-::: {#blog-listing}
+::: {.df-section-head .df-reveal}
+[From the blog]{.df-eyebrow}
+
+## Stories from past DataFests
 :::
+
+::: {#blog-listing .df-reveal}
+:::
+
+::::
+:::::
+
+<!-- =====================================================================
+     ORGANIZING COMMITTEE  (people come from committee.yml)
+     ===================================================================== -->
+
+::::: {#organizers .df-section}
+:::: {.df-container}
+
+::: {.df-section-head .df-reveal}
+[The organizers]{.df-eyebrow}
+
+## Meet the organizing committee
+
+DataFest at Davidson is run by faculty who love seeing students dig into real data. Reach out to any of us with questions.
+:::
+
+::: {#committee-listing .df-reveal}
+:::
+
+::::
+:::::
+
+<!-- =====================================================================
+     CLOSING CALL TO ACTION
+     ===================================================================== -->
+
+::::: {.df-section .df-section--cta}
+:::: {.df-container}
+::: {.df-final-cta .df-reveal}
+```{=html}
+<div class="df-final-dots" aria-hidden="true"></div>
+```
+
+[Every major. Every skill level. No team required.]{.df-eyebrow}
+
+## See you in March.
+
+Come solo and we'll match you with a team, or sign up with friends.
+
+[Register for DataFest {{< meta datafest.year >}} [→]{aria-hidden="true"}]({{< meta datafest.register-url >}}){.df-btn .df-btn-primary .df-btn-lg}
+:::
+::::
+:::::

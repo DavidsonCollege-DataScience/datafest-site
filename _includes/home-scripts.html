@@ -1,0 +1,251 @@
+<script>
+/* Davidson DataFest home page: scroll reveals, stat counters, countdown,
+   testimonial carousel, and the hero's animated dot field.
+   Everything respects prefers-reduced-motion. */
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- Scroll reveal + stat counters ------------------------------------ */
+  function countUp(el) {
+    var target = parseInt(el.getAttribute("data-count"), 10);
+    if (!target || reduceMotion) return;
+    var start = null, dur = 1400;
+    function step(ts) {
+      if (start === null) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    el.textContent = "0";
+    requestAnimationFrame(step);
+  }
+
+  var revealEls = document.querySelectorAll(".df-reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-visible");
+        e.target.querySelectorAll("[data-count]").forEach(countUp);
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+  }
+
+  /* ---- Countdown -------------------------------------------------------- */
+  (function () {
+    var box = document.getElementById("df-countdown");
+    if (!box) return;
+    var target = new Date(box.getAttribute("data-target"));
+    var days = (target - new Date()) / 864e5;
+    if (!(days > 0 && days < 100)) return; // only show within 100 days of kickoff
+    box.hidden = false;
+    var sr = document.getElementById("df-countdown-sr");
+    if (sr) sr.textContent = "Kickoff is " + target.toLocaleString(undefined,
+      { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" }) + ".";
+    var nums = {};
+    box.querySelectorAll("[data-unit]").forEach(function (n) { nums[n.getAttribute("data-unit")] = n; });
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function tick() {
+      var s = Math.max(0, Math.floor((target - new Date()) / 1000));
+      nums.d.textContent = pad(Math.floor(s / 86400));
+      nums.h.textContent = pad(Math.floor(s / 3600) % 24);
+      nums.m.textContent = pad(Math.floor(s / 60) % 60);
+      nums.s.textContent = pad(s % 60);
+      if (s === 0) { box.hidden = true; return; }
+      setTimeout(tick, 1000 - (Date.now() % 1000));
+    }
+    tick();
+  })();
+
+  /* ---- Testimonial carousel ---------------------------------------------
+     Follows the WAI-ARIA APG auto-rotating carousel pattern: a pause/play
+     button comes first; rotation holds while the pointer or keyboard focus
+     is inside; the live region is only announced while rotation is off. */
+  document.querySelectorAll(".df-carousel").forEach(function (root) {
+    var stage = root.querySelector(".df-carousel-stage");
+    var slides = Array.prototype.slice.call(root.querySelectorAll(".df-slide"));
+    var pickers = Array.prototype.slice.call(root.querySelectorAll(".df-picker"));
+    var controls = root.querySelector(".df-carousel-controls");
+    var rotBtn = root.querySelector(".df-rotation");
+    if (slides.length < 2) return;
+
+    controls.hidden = false;
+    var current = 0, playing = !reduceMotion, holds = {}, timer = null;
+    var startedAt = 0, duration = 0, remaining = 0;
+
+    // Longer quotes stay up longer
+    function durationFor(slide) {
+      var words = slide.querySelector(".df-slide-quote").textContent.trim().split(/\s+/).length;
+      return Math.max(7000, Math.min(15000, 3000 + words * 180));
+    }
+    function held() { for (var k in holds) if (holds[k]) return true; return false; }
+
+    function render() {
+      root.classList.toggle("is-playing", playing);
+      root.classList.toggle("is-held", playing && held());
+      stage.setAttribute("aria-live", playing && !held() ? "off" : "polite");
+      rotBtn.setAttribute("aria-label", playing ? "Pause automatic slide show" : "Start automatic slide show");
+      rotBtn.innerHTML = '<i class="bi ' + (playing ? "bi-pause-fill" : "bi-play-fill") + '" aria-hidden="true"></i>';
+    }
+
+    function schedule(ms) {
+      clearTimeout(timer);
+      if (!playing || held()) return;
+      startedAt = Date.now();
+      remaining = ms;
+      timer = setTimeout(function () { show(current + 1); }, ms);
+    }
+
+    function show(i) {
+      current = (i + slides.length) % slides.length;
+      slides.forEach(function (s, j) {
+        var on = j === current;
+        s.classList.toggle("is-active", on);
+        s.setAttribute("aria-hidden", on ? "false" : "true");
+        s.inert = !on;
+      });
+      pickers.forEach(function (p, j) {
+        var on = j === current;
+        p.classList.toggle("is-active", on);
+        if (on) p.setAttribute("aria-current", "true"); else p.removeAttribute("aria-current");
+      });
+      duration = durationFor(slides[current]);
+      root.style.setProperty("--df-interval", duration + "ms");
+      // restart the progress-bar animation on the active picker
+      var fill = pickers[current] && pickers[current].querySelector(".df-picker-fill");
+      if (fill) { fill.style.animation = "none"; void fill.offsetWidth; fill.style.animation = ""; }
+      render();
+      schedule(duration);
+    }
+
+    function setHold(reason, on) {
+      var was = held();
+      holds[reason] = on;
+      var now = held();
+      if (was === now) return;
+      if (now) {                       // pausing: remember time left on this slide
+        clearTimeout(timer);
+        remaining = Math.max(0, remaining - (Date.now() - startedAt));
+        render();
+      } else {                         // resuming
+        render();
+        schedule(remaining || duration);
+      }
+    }
+
+    rotBtn.addEventListener("click", function () {
+      playing = !playing;
+      if (playing) show(current); else { clearTimeout(timer); render(); }
+    });
+    root.querySelector(".df-prev").addEventListener("click", function () { show(current - 1); });
+    root.querySelector(".df-next").addEventListener("click", function () { show(current + 1); });
+    pickers.forEach(function (p, j) { p.addEventListener("click", function () { show(j); }); });
+
+    // Arrow keys move between slides while focus is on the controls
+    controls.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { show(current + 1); e.preventDefault(); }
+      if (e.key === "ArrowLeft")  { show(current - 1); e.preventDefault(); }
+    });
+
+    stage.addEventListener("mouseenter", function () { setHold("hover", true); });
+    stage.addEventListener("mouseleave", function () { setHold("hover", false); });
+    // Keyboard focus inside holds rotation (mouse clicks on the buttons don't,
+    // and focusing the pause/play button itself never does)
+    root.addEventListener("focusin", function (e) {
+      var kb = e.target.matches(":focus-visible");
+      setHold("focus", kb && !rotBtn.contains(e.target));
+    });
+    root.addEventListener("focusout", function (e) { if (!root.contains(e.relatedTarget)) setHold("focus", false); });
+    document.addEventListener("visibilitychange", function () { setHold("hidden", document.hidden); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        setHold("offscreen", !entries[0].isIntersecting);
+      }, { threshold: 0.35 }).observe(root);
+    }
+
+    show(0);
+  });
+
+  /* ---- Hero dot field ----------------------------------------------------
+     A grid of dots (a nod to the dots in the DataFest logo) with slow
+     ripples passing through it and a glow that follows the pointer. */
+  (function () {
+    var hero = document.getElementById("hero");
+    var canvas = hero && hero.querySelector(".df-hero-canvas");
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext("2d");
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0, H = 0, dots = [], gap = 26;
+    var pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999 };
+    var visible = true, raf = null;
+
+    function resize() {
+      var r = hero.getBoundingClientRect();
+      W = r.width; H = r.height;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      gap = W < 700 ? 22 : 26;
+      dots = [];
+      for (var y = gap / 2; y < H; y += gap)
+        for (var x = gap / 2; x < W; x += gap)
+          dots.push(x, y, Math.random());
+      if (reduceMotion) draw(4000);
+    }
+
+    function draw(t) {
+      ctx.clearRect(0, 0, W, H);
+      var cx1 = W * 0.78, cy1 = H * 0.3;                       // ripple source
+      var cx2 = W * (0.5 + 0.35 * Math.cos(t * 0.00011)),      // drifting second source
+          cy2 = H * (0.6 + 0.3 * Math.sin(t * 0.00017));
+      pointer.x += (pointer.tx - pointer.x) * 0.12;
+      pointer.y += (pointer.ty - pointer.y) * 0.12;
+      for (var i = 0; i < dots.length; i += 3) {
+        var x = dots[i], y = dots[i + 1], j = dots[i + 2];
+        var d1 = Math.hypot(x - cx1, y - cy1), d2 = Math.hypot(x - cx2, y - cy2);
+        var v = 0.5 + 0.25 * Math.sin(d1 * 0.016 - t * 0.0011) + 0.25 * Math.sin(d2 * 0.011 + t * 0.0007 + j);
+        var dp = Math.hypot(x - pointer.x, y - pointer.y);
+        var near = dp < 160 ? 1 - dp / 160 : 0;
+        v = Math.min(1, v * v * v + near * 0.9);
+        var r = 0.7 + v * 1.7;
+        if (v > 0.78) ctx.fillStyle = "rgba(255,90,78," + (0.25 + v * 0.6).toFixed(3) + ")";
+        else ctx.fillStyle = "rgba(232,228,222," + (0.05 + v * 0.32).toFixed(3) + ")";
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, 6.2832);
+        ctx.fill();
+      }
+    }
+
+    function loop(t) {
+      raf = null;
+      if (!visible || document.hidden) return;
+      draw(t);
+      raf = requestAnimationFrame(loop);
+    }
+    function start() { if (!reduceMotion && raf === null) raf = requestAnimationFrame(loop); }
+
+    var resizeTimer;
+    window.addEventListener("resize", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 150); });
+    hero.addEventListener("pointermove", function (e) {
+      var r = hero.getBoundingClientRect();
+      pointer.tx = e.clientX - r.left; pointer.ty = e.clientY - r.top;
+    });
+    hero.addEventListener("pointerleave", function () { pointer.tx = pointer.ty = -9999; });
+    document.addEventListener("visibilitychange", start);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        if (visible) start();
+      }).observe(hero);
+    }
+    resize();
+    start();
+  })();
+})();
+</script>

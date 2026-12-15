@@ -5,8 +5,19 @@ project:
     - "*.qmd"
     - "!sponsor-packet/"
     - "!uncc-flyer/"
-  resources: 
+  resources:
     - "google324d494f65537ec9.html"
+
+# ---- Event details ----------------------------------------------------------
+# The home page pulls these in with {{< meta datafest.* >}}. Update them here
+# each year. (The navbar's Register button below and the countdown's
+# data-target in index.qmd also need updating.)
+datafest:
+  year: "2027"
+  dates: "March 19–21, 2027"
+  location: "Davidson College, NC"
+  register-url: "https://forms.gle/tCDkfefZRxTFJRH79"
+  contact-email: "pebenbow@davidson.edu"
 
 website:
   title: "Davidson DataFest"
@@ -18,36 +29,37 @@ website:
   twitter-card:
     image: img/datafest_davidson.png
   favicon: img/Circle-favicon-32x32.png
-  page-footer: 
+  page-footer:
+    left: |
+      ASA DataFest at Davidson College · Department of Data Science
     center: |
-      [![](img/davidson-wordmark-horizontal-lockup-white_sm.png){fig-alt="Davidson College" target="_blank" width="50%"}](https://davidson.edu)
-    right: "Made with Quarto" 
-    background: "#0f1012"
-    foreground: "#ffffff"
-  # announcement: 
+      [![](img/davidson-wordmark-horizontal-lockup-white_sm.png){fig-alt="Davidson College" width="180"}](https://davidson.edu){target="_blank"}
+    right: "Made with [Quarto](https://quarto.org)"
+  # announcement:
   #   icon: info-circle
   #   dismissable: false
   #   content: "Early registration for DataFest is open until March 1!"
   #   type: dark
   #   position: below-navbar
-    
+
   navbar:
+    title: false
+    logo: img/datafest_davidson_dark.png
+    logo-alt: "Davidson DataFest home"
     search: false
     right:
-      - text: "<span class='btn btn-light'>Register now!</span>"
-        href: https://forms.gle/tCDkfefZRxTFJRH79
       - text: About
         href: index.qmd#about
-      - text: Location
-        href: index.qmd#location
+      - text: Sponsors
+        href: index.qmd#sponsors
       - text: Schedule
         href: index.qmd#schedule
       - text: FAQ
         href: index.qmd#faq
-      - text: Sponsors
-        href: index.qmd#sponsors
       - text: Blog
         href: index.qmd#blog
+      - text: "<span class='df-nav-cta'>Register now</span>"
+        href: https://forms.gle/tCDkfefZRxTFJRH79
       # - icon: rss
       #   href: index.xml
     # tools:
@@ -57,10 +69,6 @@ website:
 
 format:
   html:
-    backgroundcolor: "#e6e6e6" 
-    fontcolor: "black"
-    linkcolor: "black"
-    mainfont: "Atkinson Hyperlegible"
-    fontsize: 20px
-    theme: [materia, styles.scss]
-    
+    theme: [darkly, styles.scss]
+    include-in-header: _includes/head.html
+    smooth-scroll: true

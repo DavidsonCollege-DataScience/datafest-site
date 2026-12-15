@@ -1,0 +1,18 @@
+```{=html}
+<ul class="df-logo-wall list" role="list">
+<% for (const item of items) { %>
+  <li class="df-logo-cell" <%= metadataAttrs(item) %>>
+    <a class="df-logo-tile" href="<%- item.path %>" target="_blank" rel="noopener"
+       title="<%= item.title %>" style="--logo-scale: <%= item.scale || 1 %>">
+      <img src="<%- item.image %>" alt="<%= item['image-alt'] || item.title %>" loading="lazy">
+    </a>
+  </li>
+<% } %>
+  <li class="df-logo-cell">
+    <a class="df-logo-tile df-logo-tile--you" href="#become-a-sponsor">
+      <span class="df-logo-you-plus" aria-hidden="true">+</span>
+      <span>Your logo here</span>
+    </a>
+  </li>
+</ul>
+```

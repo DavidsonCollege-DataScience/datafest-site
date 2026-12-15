@@ -1,20 +1,32 @@
+# Sponsors shown in the logo wall on the home page (rendered by
+# _templates/sponsors.ejs). Logos should be PNGs with transparent
+# backgrounds: the site displays them as white silhouettes on the dark theme
+# and adds a glow on hover. Optional `scale` (default 1) nudges a logo's size
+# so that wide and square marks look balanced next to each other.
+#
+# Logos are centered in their tiles, so the *image* should be centered on the
+# wordmark: if a logo has a symbol sticking out above or below its text (like
+# the Commence star), pad the opposite side with transparent space.
+# img/sponsors/commence.png is padded at the bottom for this reason.
 - title: "American Statistical Association"
   path: "https://www.amstat.org/"
-  image: img/asa_logo.png
-  image-alt: "Official logo of the American Statistical Association (ASA)"
+  image: img/sponsors/asa.png
+  image-alt: "American Statistical Association (ASA) logo"
 - title: "Red Ventures"
   path: "https://www.redventures.com/"
-  image: img/RV-Primary-Glyph-Full-Color.png
-  image-alt: "Official logo for Red Ventures (RV)"
+  image: img/sponsors/red-ventures.png
+  image-alt: "Red Ventures logo"
+  scale: 1.3
 - title: "Commence"
   path: "https://www.commence.ai/"
-  image: img/commence_ai_logo.jpg
-  image-alt: "Official logo for Commence"
+  image: img/sponsors/commence.png
+  image-alt: "Commence logo"
+  scale: 1.45
 - title: "Trane Technologies"
   path: "https://www.tranetechnologies.com/"
-  image: img/trane-logo.png
-  image-alt: "Official logo for Trane Technologies"
-- title: "Davidson T&I"
+  image: img/sponsors/trane.png
+  image-alt: "Trane Technologies logo"
+- title: "Davidson Technology & Innovation"
   path: "https://www.davidson.edu/offices-and-services/technology-innovation"
-  image: img/ti-CMYK-stacked-vector.png
-  image-alt: "Official logo for Davidson College Technology & Innovation"
+  image: img/sponsors/davidson-ti.png
+  image-alt: "Davidson College Technology & Innovation logo"

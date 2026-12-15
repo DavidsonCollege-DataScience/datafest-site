@@ -1,0 +1,18 @@
+```{=html}
+<ul class="df-people list" role="list">
+<% for (const item of items) { %>
+  <li class="df-person" <%= metadataAttrs(item) %>>
+    <div class="df-person-text">
+      <h3 class="df-person-name"><%= item.title %></h3>
+      <% if (item.role) { %><p class="df-person-role"><%= item.role %></p><% } %>
+      <% if (item.link || item.email) { %>
+      <p class="df-person-links">
+        <% if (item.link) { %><a href="<%- item.link %>">Profile<span class="visually-hidden"> of <%= item.title %></span> <span aria-hidden="true">&rarr;</span></a><% } %>
+        <% if (item.email) { %><a href="mailto:<%- item.email %>">Email<span class="visually-hidden"> <%= item.title %></span></a><% } %>
+      </p>
+      <% } %>
+    </div>
+  </li>
+<% } %>
+</ul>
+```

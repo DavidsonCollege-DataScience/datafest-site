@@ -1,0 +1,42 @@
+# Testimonials that rotate on the home page (rendered by
+# _templates/testimonials.ejs). Slides appear in the order listed here.
+#
+# Fields:
+#   quote:       the testimonial text, without surrounding quotation marks
+#   title:       the person's name (Quarto listings call this field "title")
+#   role:        a short line under the name
+#   perspective: Participant, Mentor, Judge, Sponsor, Organizer, etc.
+#                (shown as a small tag on the slide)
+#   link:        optional link to the full story (a page in this site or a URL)
+#
+# Quotes should be verbatim. Mark any trimmed text with an ellipsis.
+
+- quote: "Looking back, DataFest has been more than just an event to me; it has been a turning point. It pushed me outside my comfort zone and helped me grow both technically and intellectually."
+  title: "Eliezer Majambere '27"
+  role: "Bioinformatics major"
+  perspective: "Participant, DataFest 2026"
+  link: blog/datafest2026.qmd
+
+- quote: "The moment I would never forget is when I showed a group of students who had never programmed before how to do mapping in R. The joy they had when they got the map working fully embodied what DataFest is meant to be: a place where everyone, regardless of background, comes together to share the same passion for insight and learning."
+  title: "Dr. Kevin Wang"
+  role: "Assistant Professor of Data Science"
+  perspective: "Mentor"
+  link: blog/from_participant_to_mentor_to_organizer.qmd
+
+- quote: "Another highlight was engaging with professionals and organizations such as Trane Technologies, Commence and Red Ventures. It was inspiring to see how data is used outside the classroom to address challenges like healthcare access, housing disparities and educational inequality."
+  title: "Eliezer Majambere '27"
+  role: "Bioinformatics major"
+  perspective: "Participant, DataFest 2026"
+  link: blog/datafest2026.qmd
+
+- quote: "One valuable lesson I learned is that when dealing with a complex dataset, simple insights are key. The winning team had a very specific focus with great recommendations, and they went home with the trophy."
+  title: "Dr. Kevin Wang"
+  role: "Assistant Professor of Data Science"
+  perspective: "Former participant, now organizer"
+  link: blog/from_participant_to_mentor_to_organizer.qmd
+
+# Sponsor, judge, and mentor quotes would round this out nicely. Template:
+# - quote: "..."
+#   title: "Jane Doe"
+#   role: "Senior Data Scientist, Company"
+#   perspective: "Judge, DataFest 2026"

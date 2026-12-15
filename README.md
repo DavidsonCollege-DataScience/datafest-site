@@ -8,6 +8,22 @@ DataFest is an annual data science hackathon sponsored by the American Statistic
 
 This project is a Quarto website developed in RStudio. Quarto documents (`.qmd` files) render into the `docs/` subfolder.
 
+## Editing content
+
+Most yearly updates don't require touching the page layout:
+
+| What | Where |
+|---|---|
+| Event year, dates, location, registration link, contact email | `datafest:` block in `_quarto.yml` (the navbar's *Register now* link sits just below it) |
+| Countdown target (kickoff date and time) | `data-target` on `#df-countdown` in `index.qmd` |
+| Sponsor logos | `sponsors.yaml` (transparent PNGs in `img/sponsors/`; they're shown as white silhouettes). The "Thank you to our DataFest 2026 sponsors" label above them is in `index.qmd`; update its year when the logos change over. |
+| Rotating testimonials | `testimonials.yml` |
+| Organizing committee | `committee.yml` |
+| FAQ | `accordion:` block in the front matter of `index.qmd` |
+| Location and detailed schedule | the *The weekend* section of `index.qmd` (the previous year's schedule is commented out there, ready to adapt) |
+
+The look is defined in `styles.scss` (a dark theme on top of Bootswatch *Darkly*, using the same Davidson palette and typefaces as the sponsor packet). Sponsor and testimonial markup lives in the listing templates in `_templates/`, and the home page's interactive bits (countdown, carousel, hero animation) are in `_includes/home-scripts.html`.
+
 ## Deployment
 
 `.github/workflows/publish.yml` renders the site on every push to `main`, then publishes `docs/` into the `datafest/` subfolder of [`DavidsonCollege-DataScience/datasci-hub`](https://github.com/DavidsonCollege-DataScience/datasci-hub). That hub repo is the only one that deploys to the shared `datasci.davidson.edu` Azure Static Web App — see its README for why (Azure SWA deploys fully replace the app's content, so multiple repos deploying straight to it would clobber each other) and for the one-time secret setup (`HUB_REPO_PUSH_TOKEN`, a fine-grained PAT scoped to just that repo).

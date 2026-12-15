@@ -1,111 +1,1368 @@
 /*-- scss:defaults --*/
 
-$primary: #d42121;
-$body-bg: #FFFFFF;
-$body-color: rgb(55, 58, 60);
-$link-color: rgb(39, 128, 227);
+// =============================================================================
+// Davidson DataFest: dark theme
+// Palette and typefaces follow the Davidson College brand guide, matching the
+// sponsor packet and the flyer (sponsor-packet/typst-template.typ). On the dark
+// background, Davidson Red (#D42121) is used for fills, buttons, and large
+// display type; the brighter $df-red-bright is used for small red text so that
+// it stays readable (about 6:1 contrast).
+// =============================================================================
 
-@import 'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible&display=swap';
+// ---- Brand palette ----------------------------------------------------------
+$df-red:         #D42121;   // Davidson Red
+$df-red-bright:  #FF5A4E;   // Davidson Red, lightened for text on dark
+$df-black:       #0F1012;   // Davidson Black
+$df-sandstone:   #E9DED3;
+$df-taupe:       #9F8B76;
+$df-sky:         #8EA6D4;   // the DataFest logo's dots, lightened for dark
 
-$font-family: "Atkinson Hyperlegible", sans-serif;
+// ---- Dark surfaces -----------------------------------------------------------
+$df-bg:          #0B0C0F;
+$df-bg-alt:      #101217;
+$df-surface:     #15181E;
+$df-surface-2:   #1B1F27;
+$df-border:      rgba(255, 255, 255, 0.09);
+$df-text:        #F2EEE9;
+$df-muted:       #A9A5A3;
+
+// ---- Type ---------------------------------------------------------------------
+$df-font-sans:    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$df-font-display: "Archivo", "Inter", system-ui, sans-serif;
+$df-font-serif:   "Libre Caslon Text", Georgia, serif;
+
+// ---- Bootstrap / Bootswatch (Darkly) overrides -------------------------------
+$web-font-path: false; // Darkly would otherwise load Lato; fonts load in _includes/head.html
+
+$primary:   $df-red;
+$secondary: $df-surface-2;
+$info:      $df-sky;
+$dark:      $df-black;
+
+$body-bg:    $df-bg;
+$body-color: $df-text;
+$body-secondary-color: $df-muted;
+$link-color: $df-red-bright;
+$link-hover-color: lighten($df-red-bright, 8%);
+$border-color: $df-border;
+
+$font-family-sans-serif: $df-font-sans;
+$font-size-base: 1.125rem;
+$line-height-base: 1.65;
+$headings-font-family: $df-font-display;
+$headings-font-weight: 800;
+$headings-color: $df-text;
+
+$card-bg: $df-surface;
+$card-border-color: $df-border;
+$card-cap-bg: transparent;
+
+$accordion-bg: $df-surface;
+$accordion-color: $df-text;
+$accordion-border-color: $df-border;
+$accordion-button-color: $df-text;
+$accordion-button-bg: $df-surface;
+$accordion-button-active-bg: rgba($df-red, 0.10);
+$accordion-button-active-color: $df-text;
+$accordion-icon-color: $df-text;
+$accordion-icon-active-color: $df-red-bright;
+$accordion-button-focus-box-shadow: 0 0 0 3px rgba($df-red-bright, 0.45);
+$accordion-border-radius: 1rem;
+$accordion-inner-border-radius: 1rem;
+
+$table-color: $df-text;
+$table-border-color: $df-border;
+
+// ---- Quarto ---------------------------------------------------------------------
+$navbar-bg: $df-bg;
+$navbar-fg: $df-text;
+$navbar-hl: $df-red-bright;
+$footer-bg: #08090B;
+$footer-fg: $df-muted;
+$footer-border: true;
+$footer-border-color: $df-border;
+$callout-color-note: $df-red;
+
 
 /*-- scss:rules --*/
 
-.card:hover {
-    color: #d42121;
+// =============================================================================
+// Base
+// =============================================================================
+
+:root {
+  --df-red: #{$df-red};
+  --df-red-bright: #{$df-red-bright};
+  --df-sky: #{$df-sky};
+  --df-sand: #{$df-sandstone};
+  --df-surface: #{$df-surface};
+  --df-border: #{$df-border};
+  --df-muted: #{$df-muted};
+  --df-radius: 1.25rem;
+  --df-radius-lg: 1.75rem;
+  --df-ease: cubic-bezier(.2, .7, .2, 1);
+  --df-nav-h: 68px;
 }
 
-.quarto-grid-link {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    text-decoration: none;
-    color: inherit;
-    transition: transform 0.3s ease;
+html { scroll-padding-top: calc(var(--df-nav-h) + 12px); }
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv11", "ss01";
 }
 
-.quarto-grid-link:hover {
-    text-decoration: none;
-    color: inherit;
-    transform: scale(1.05); /* Zoom to 105% */
+::selection { background: rgba($df-red, 0.55); color: #fff; }
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3 {
+  text-wrap: balance;
+  font-stretch: 110%;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
 }
 
-div.quarto-about-jolla .about-link {
-    font-size: 1.0em;
-    padding: .25em .5em;
-    border-radius: 4px
+a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+
+:focus-visible {
+  outline: 2px solid $df-red-bright;
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
-div.quarto-about-jolla .about-link:hover {
-    background-color: #d42121;
-    color: #fff;
+// =============================================================================
+// Navbar: glassy, sticky
+// =============================================================================
+
+#quarto-header .navbar {
+  background: rgba($df-bg, 0.72) !important;
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid $df-border;
+  padding-block: 0.6rem;
+  min-height: var(--df-nav-h);
 }
 
-/* Make the button stand out more */
-.navbar .nav-link .btn {
-    padding: 0.5rem 1rem;  /* Increased padding for more height */
-    font-size: 0.7rem;
-    line-height: 1.2;
-    vertical-align: middle;
-}
+.navbar-brand { padding-block: 0; }
+.navbar-logo { max-height: 40px !important; height: 40px; width: auto; }
 
-/* Reduce overall navbar height */
-.navbar {
-    padding-top: 0.25rem;
-    padding-bottom: 0.25rem;
-}
-
-/* Optionally make the navbar brand/logo smaller too */
-.navbar-logo {
-    max-height: 20px;  /* Reduced from 24px */
-}
-
-/* Increase horizontal spacing between navbar items */
-//.navbar-expand-lg .navbar-nav .nav-link {
-//    padding-left: 1rem;   /* Increased from .6rem */
-//    padding-right: 1rem;  /* Increased from .6rem */
-//}
-
-.navbar-brand {
-    padding-top: 0.25rem;
-    padding-bottom: 0.25rem;
-}
-
-/* Ensure all navbar items are vertically centered */
-.navbar-nav {
-    align-items: center;
-}
-
-.navbar .nav-item {
-    display: flex;
-    align-items: center;
-}
+.navbar .navbar-nav { align-items: center; gap: 0.15rem; }
+.navbar .nav-item { display: flex; align-items: center; }
 
 .navbar .nav-link {
-    display: flex;
-    align-items: center;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: rgba($df-text, 0.78) !important;
+  padding: 0.4rem 0.8rem !important;
+  border-radius: 999px;
+  transition: color .2s, background-color .2s;
+  &:hover, &:focus-visible { color: $df-text !important; background: rgba(#fff, 0.06); }
+  &.active { color: $df-text !important; }
 }
 
-/* Remove extra spacing that might be causing alignment issues */
-nav .nav-item:not(.compact) {
-    padding-top: 0;
+.df-nav-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  background: $df-red;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 6px 20px -6px rgba($df-red, 0.8);
+  transition: transform .2s var(--df-ease), box-shadow .2s, background-color .2s;
+}
+.navbar .nav-link:has(.df-nav-cta) { padding: 0 0 0 0.5rem !important; background: none !important; }
+.navbar .nav-link:hover .df-nav-cta { background: lighten($df-red, 6%); transform: translateY(-1px); box-shadow: 0 10px 28px -6px rgba($df-red, 0.95); }
+
+.navbar-toggler { border-color: $df-border; }
+
+@media (max-width: 991.98px) {
+  .navbar .navbar-nav { align-items: stretch; padding-block: 0.75rem; }
+  .navbar .nav-link:has(.df-nav-cta) { padding: 0.5rem 0 !important; }
 }
 
-div.callout-note.callout {
-    border-left-color: #d42121;
-    background-color: #ffffff;
+// =============================================================================
+// Home page scaffolding (page-layout: custom)
+// =============================================================================
+
+.df-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
 }
 
-.callout.callout-style-simple {
-    padding: .4em .7em;
-    border-left: 5px solid;
-    border-right: 1px solid #888888;
-    border-top: 1px solid #888888;
-    border-bottom: 1px solid #888888;
+// Quarto's custom layout still pads the content; the home page runs edge to edge
+body.fullcontent #quarto-content:has(#hero),
+#quarto-content:has(#hero) main.content { padding: 0; margin: 0; max-width: none; }
+#quarto-content:has(#hero) { padding-top: 0; }
+
+// Quarto pads every direct child of #quarto-content (`#quarto-content > *`),
+// which would beat these class selectors, so match its specificity here.
+#quarto-content > .df-hero {
+  // slide up under the translucent navbar (body already has nav padding)
+  margin-top: calc(-1 * var(--df-nav-h));
+  padding-top: calc(var(--df-nav-h) + clamp(3rem, 7vw, 5.5rem));
+}
+#quarto-content > .df-section { padding-top: clamp(4.5rem, 9vw, 7.5rem); }
+#quarto-content > #quarto-content > .df-stats-band { padding-top: 0; }
+
+.df-section {
+  position: relative;
+  padding-block: clamp(4.5rem, 9vw, 7.5rem);
 }
 
-#sponsors .quarto-grid-item p.card-img-top>img {
-    max-height: unset !important;
+.df-section--alt {
+  background:
+    radial-gradient(60rem 30rem at 100% 0%, rgba($df-sky, 0.05), transparent 60%),
+    $df-bg-alt;
+  border-block: 1px solid $df-border;
+}
+
+.df-eyebrow, .df-day-label, .df-included-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: $df-font-display;
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: $df-red-bright;
+}
+.df-eyebrow::before {
+  content: "";
+  width: 1.75rem;
+  height: 3px;
+  border-radius: 3px;
+  background: $df-red;
+}
+
+.df-section-head {
+  max-width: 46rem;
+  margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
+
+  h2 {
+    font-size: clamp(2rem, 4.2vw, 3.25rem);
+    margin: 0.85rem 0 1rem;
+    // Pandoc wraps headings in <section>; keep the border/anchors out of the way
+    border: 0;
+    padding: 0;
+  }
+  p { color: $df-muted; font-size: 1.15rem; margin: 0; }
+}
+.df-section-head--center {
+  margin-inline: auto;
+  text-align: center;
+  .df-eyebrow { justify-content: center; }
+}
+
+// Quarto/Darkly put a bottom border on h2; not on the home page
+#quarto-content:has(#hero) h2 { border-bottom: 0; padding-bottom: 0; }
+
+// =============================================================================
+// Buttons
+// =============================================================================
+
+.df-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: transform .25s var(--df-ease), box-shadow .25s, background-color .25s, border-color .25s, color .25s;
+
+  span[aria-hidden] { transition: transform .25s var(--df-ease); }
+  &:hover span[aria-hidden] { transform: translateX(4px); }
+}
+
+.df-btn-primary {
+  background: linear-gradient(180deg, lighten($df-red, 5%), $df-red);
+  color: #fff !important;
+  box-shadow: 0 10px 30px -10px rgba($df-red, 0.9), inset 0 1px 0 rgba(#fff, 0.18);
+  &:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -10px rgba($df-red, 1), inset 0 1px 0 rgba(#fff, 0.22); }
+}
+
+.df-btn-ghost {
+  color: $df-text !important;
+  border-color: rgba(#fff, 0.18);
+  background: rgba(#fff, 0.03);
+  &:hover { border-color: rgba(#fff, 0.4); background: rgba(#fff, 0.07); transform: translateY(-2px); }
+}
+
+.df-btn-lg { padding: 1.05rem 1.9rem; font-size: 1.1rem; }
+
+// =============================================================================
+// Hero
+// =============================================================================
+
+.df-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-bottom: clamp(3.5rem, 8vw, 6.5rem);
+  min-height: min(100svh, 940px);
+  display: flex;
+  align-items: center;
+}
+
+.df-hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  -webkit-mask-image: radial-gradient(120% 90% at 70% 40%, #000 30%, transparent 80%);
+          mask-image: radial-gradient(120% 90% at 70% 40%, #000 30%, transparent 80%);
+}
+
+.df-hero-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(40rem 28rem at 85% 15%, rgba($df-red, 0.28), transparent 65%),
+    radial-gradient(36rem 30rem at 5% 95%, rgba($df-sky, 0.16), transparent 65%),
+    linear-gradient(180deg, $df-bg 0%, #0D0E13 100%);
+}
+
+.df-hero::after { // soft fade into the next band
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 8rem;
+  background: linear-gradient(180deg, transparent, $df-bg);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.df-hero-copy { container-type: inline-size; }
+
+.df-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.df-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.95rem 0.4rem 0.75rem;
+  border: 1px solid rgba(#fff, 0.14);
+  border-radius: 999px;
+  background: rgba(#fff, 0.04);
+  font-family: $df-font-display;
+  font-stretch: 125%;
+  font-weight: 700;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba($df-text, 0.88);
+
+  &::before { // pulsing "live" dot
+    content: "";
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: $df-red-bright;
+    box-shadow: 0 0 0 0 rgba($df-red-bright, 0.7);
+    animation: df-pulse 2.2s infinite;
+  }
+}
+
+@keyframes df-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba($df-red-bright, 0.65); }
+  70%  { box-shadow: 0 0 0 10px rgba($df-red-bright, 0); }
+  100% { box-shadow: 0 0 0 0 rgba($df-red-bright, 0); }
+}
+
+h1.df-hero-title {
+  // sized to the copy column so each .df-line fits on one line on desktop
+  // (the longest line, "data science competition", is about 12.7em wide)
+  font-size: clamp(2.2rem, 7.6cqi, 4rem);
+  font-weight: 800;
+  font-stretch: 106%;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  margin: 1.5rem 0 1.5rem;
+  border: 0;
+}
+.df-line { display: block; }
+
+.df-gradient-text {
+  background: linear-gradient(100deg, $df-red-bright 0%, #FF8A5C 35%, $df-sandstone 65%, $df-red-bright 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: df-shimmer 9s ease-in-out infinite alternate;
+  padding-bottom: 0.08em; // keep descenders inside the clipped background
+}
+@keyframes df-shimmer { to { background-position: 100% 0; } }
+
+.df-hero-lede p {
+  font-size: clamp(1.1rem, 1.5vw, 1.28rem);
+  color: rgba($df-text, 0.78);
+  max-width: 36rem;
+  margin-bottom: 1.75rem;
+}
+
+.df-hero-facts p { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2rem; }
+.df-fact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 0.85rem;
+  border: 1px solid $df-border;
+  background: rgba($df-surface, 0.7);
+  font-weight: 600;
+  font-size: 0.98rem;
+  .bi { color: $df-red-bright; }
+}
+
+.df-hero-actions p { display: flex; flex-wrap: wrap; gap: 0.85rem; margin: 0; }
+
+// ---- Countdown ----
+.df-countdown {
+  margin-top: 2.25rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.25rem;
+  &[hidden] { display: none; }
+}
+.df-countdown-label {
+  font-family: $df-font-display;
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: $df-muted;
+}
+.df-countdown-units { display: flex; gap: 0.55rem; }
+.df-cd-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 4.1rem;
+  padding: 0.6rem 0.5rem 0.5rem;
+  border-radius: 0.9rem;
+  border: 1px solid $df-border;
+  background: linear-gradient(180deg, rgba(#fff, 0.06), rgba(#fff, 0.015));
+}
+.df-cd-num {
+  font-family: $df-font-display;
+  font-weight: 800;
+  font-size: 1.65rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.df-cd-lab { font-size: 0.7rem; color: $df-muted; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.3rem; }
+
+// ---- Photo card ----
+.df-hero-visual { position: relative; }
+.df-photo-card {
+  position: relative;
+  border-radius: var(--df-radius-lg);
+  transform: rotate(1.5deg);
+  transition: transform .6s var(--df-ease);
+  &:hover { transform: rotate(0deg) scale(1.01); }
+
+  &::before { // gradient frame
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(140deg, rgba($df-red-bright, 0.8), rgba(#fff, 0.08) 40%, rgba($df-sky, 0.6));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+    z-index: 2;
+  }
+  &::after { // glow
+    content: "";
+    position: absolute;
+    inset: 8% -4% -6% 6%;
+    background: radial-gradient(closest-side, rgba($df-red, 0.45), transparent);
+    filter: blur(40px);
+    z-index: -1;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3.4;
+    object-fit: cover;
+    border-radius: inherit;
+    filter: saturate(0.92) contrast(1.04);
+  }
+}
+
+.df-photo-badge {
+  position: absolute;
+  left: -1.25rem;
+  bottom: 1.5rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.8rem 1.1rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(#fff, 0.14);
+  background: rgba($df-bg, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 20px 40px -20px rgba(#000, 0.8);
+  font-size: 0.88rem;
+  line-height: 1.3;
+  color: rgba($df-text, 0.85);
+  transform: rotate(-1.5deg);
+}
+.df-photo-badge-num {
+  font-family: $df-font-display;
+  font-weight: 800;
+  font-size: 2.1rem;
+  line-height: 1;
+  color: $df-red-bright;
+}
+
+@media (max-width: 991.98px) {
+  .df-hero { min-height: 0; }
+  .df-hero-grid { grid-template-columns: 1fr; }
+  .df-hero-visual { max-width: 560px; margin-inline: auto; width: 100%; }
+  .df-photo-badge { left: 0.75rem; }
+}
+
+// =============================================================================
+// Stats band
+// =============================================================================
+
+.df-stats-band {
+  border-block: 1px solid $df-border;
+  background: linear-gradient(180deg, rgba(#fff, 0.02), transparent);
+}
+.df-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.df-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 2.25rem clamp(1rem, 2.5vw, 2rem);
+  & + & { border-left: 1px solid $df-border; }
+}
+.df-stat-num {
+  font-family: $df-font-display;
+  font-stretch: 112%;
+  font-weight: 800;
+  font-size: clamp(2.4rem, 4.5vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #fff 30%, rgba($df-text, 0.55));
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.df-stat-label { color: $df-muted; font-size: 0.98rem; line-height: 1.4; }
+
+@media (max-width: 767.98px) {
+  .df-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .df-stat:nth-child(3) { border-left: 0; }
+  .df-stat:nth-child(n+3) { border-top: 1px solid $df-border; }
+}
+
+// =============================================================================
+// Sponsors
+// =============================================================================
+
+.df-section--sponsors {
+  background: radial-gradient(50rem 24rem at 50% 0%, rgba($df-red, 0.08), transparent 70%);
+}
+
+// "Thank you to our DataFest 2026 sponsors" label with a hairline after it
+.df-wall-label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  p { margin: 0; color: $df-muted; font-size: 0.95rem; white-space: nowrap; }
+  strong { color: $df-text; font-weight: 600; }
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, $df-border, transparent);
+  }
+}
+@media (max-width: 575.98px) { .df-wall-label p { white-space: normal; } }
+
+.df-logo-wall {
+  list-style: none;
+  margin: 0 0 clamp(2.5rem, 5vw, 3.5rem);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 1rem;
+}
+.df-logo-cell { margin: 0; }
+// Phones: one logo per row, in shorter tiles, so wide wordmarks stay legible
+@media (max-width: 575.98px) {
+  .df-logo-wall { grid-template-columns: 1fr; gap: 0.6rem; }
+  .df-logo-wall .df-logo-tile { height: 92px; padding: 1rem; }
+  .df-logo-wall .df-logo-tile img { max-width: 70%; max-height: calc(40px * var(--logo-scale, 1)); }
+}
+
+.df-logo-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 150px;
+  padding: 1.5rem;
+  border-radius: var(--df-radius);
+  border: 1px solid $df-border;
+  background: linear-gradient(180deg, rgba(#fff, 0.045), rgba(#fff, 0.015));
+  overflow: hidden;
+  transition: transform .35s var(--df-ease), border-color .35s, background-color .35s, box-shadow .35s;
+
+  img {
+    max-width: 72%;
+    max-height: calc(54px * var(--logo-scale, 1));
+    width: auto;
+    height: auto;
     object-fit: contain;
-    padding: .4em .7em;
+    filter: brightness(0) invert(1);
+    opacity: 0.72;
+    transition: opacity .35s, transform .35s var(--df-ease);
+  }
+
+  &::after { // red glow that follows the bottom edge on hover
+    content: "";
+    position: absolute;
+    inset: auto 15% -1px 15%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, $df-red-bright, transparent);
+    opacity: 0;
+    transition: opacity .35s;
+  }
+
+  &:hover, &:focus-visible {
+    transform: translateY(-4px);
+    border-color: rgba(#fff, 0.2);
+    box-shadow: 0 24px 50px -28px rgba($df-red, 0.75);
+    img { opacity: 1; transform: scale(1.04); }
+    &::after { opacity: 1; }
+  }
 }
+
+.df-logo-tile--you {
+  flex-direction: column;
+  gap: 0.35rem;
+  border-style: dashed;
+  border-color: rgba(#fff, 0.16);
+  background: transparent;
+  color: $df-muted !important;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  &:hover { color: $df-text !important; }
+}
+.df-logo-you-plus {
+  font-family: $df-font-display;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: $df-red-bright;
+}
+
+// ---- Become a sponsor panel ----
+.df-sponsor-cta {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+  border-radius: var(--df-radius-lg);
+  border: 1px solid $df-border;
+  background:
+    radial-gradient(30rem 20rem at 0% 0%, rgba($df-red, 0.22), transparent 70%),
+    radial-gradient(26rem 18rem at 100% 100%, rgba($df-sky, 0.10), transparent 70%),
+    $df-surface;
+  overflow: hidden;
+
+  h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0.85rem 0 1rem; }
+  .df-sponsor-cta-copy > p { color: rgba($df-text, 0.78); }
+  .df-sponsor-cta-copy > p:last-child { margin: 1.5rem 0 0; }
+}
+
+.df-reasons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1.75rem;
+  align-content: center;
+}
+.df-reason {
+  h4 { font-size: 1.1rem; margin: 0.75rem 0 0.35rem; font-stretch: 105%; }
+  p { color: $df-muted; font-size: 0.98rem; margin: 0; line-height: 1.55; }
+}
+.df-reason-num {
+  display: inline-grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 0.6rem;
+  background: $df-red;
+  color: #fff;
+  font-family: $df-font-display;
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: 0.85rem;
+  box-shadow: 0 8px 20px -8px rgba($df-red, 0.9);
+}
+
+@media (max-width: 991.98px) {
+  .df-sponsor-cta { grid-template-columns: 1fr; }
+}
+@media (max-width: 575.98px) {
+  .df-reasons { grid-template-columns: 1fr; }
+}
+
+// =============================================================================
+// Testimonials carousel
+// =============================================================================
+
+.df-section--voices {
+  background:
+    radial-gradient(40rem 22rem at 15% 30%, rgba($df-sky, 0.08), transparent 70%),
+    radial-gradient(40rem 22rem at 85% 70%, rgba($df-red, 0.10), transparent 70%);
+}
+
+.df-carousel { max-width: 960px; margin-inline: auto; }
+
+.df-carousel-stage {
+  display: grid;
+  border-radius: var(--df-radius-lg);
+  border: 1px solid $df-border;
+  background: linear-gradient(160deg, rgba(#fff, 0.06), rgba(#fff, 0.015) 60%);
+  box-shadow: 0 40px 80px -40px rgba(#000, 0.9);
+  overflow: hidden;
+}
+
+.df-slide, .df-slide.figure {
+  position: relative;
+  margin: 0;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 5vw, 4rem) clamp(1.75rem, 4vw, 2.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  & + & { border-top: 1px solid $df-border; } // no-JS fallback: slides stack
+}
+
+// With JS, slides share one grid cell (so the stage keeps the height of the
+// tallest quote) and cross-fade
+.df-js .df-slide {
+  grid-area: 1 / 1;
+  border-top: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity .7s var(--df-ease), transform .7s var(--df-ease), visibility 0s linear .7s;
+
+  &.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity .7s var(--df-ease) .1s, transform .7s var(--df-ease) .1s, visibility 0s;
+  }
+}
+
+.df-slide-mark {
+  display: block;
+  height: 0.45em;
+  margin-bottom: -0.5rem;
+  font-family: $df-font-serif;
+  font-size: clamp(5.5rem, 9vw, 7.5rem);
+  line-height: 1;
+  background: linear-gradient(180deg, rgba($df-red-bright, 0.55), rgba($df-red, 0));
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+  pointer-events: none;
+  user-select: none;
+}
+
+.df-slide-quote {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  p {
+    font-family: $df-font-serif;
+    font-style: italic;
+    font-size: clamp(1.25rem, 2.3vw, 1.75rem);
+    line-height: 1.5;
+    color: $df-text;
+    margin: 0;
+    text-wrap: pretty;
+  }
+}
+
+.df-slide-cite {
+  margin-top: auto; // pin the attribution to the bottom of the card
+  color: $df-text;
+  font-size: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid $df-border;
+}
+.df-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background: linear-gradient(135deg, $df-red, #3a4f7a);
+  color: #fff;
+  font-family: $df-font-display;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+.df-cite-text { display: flex; flex-direction: column; line-height: 1.3; margin-right: auto; }
+.df-cite-name { font-weight: 700; color: $df-text; }
+.df-cite-role { color: $df-muted; font-size: 0.92rem; }
+
+.df-tag {
+  display: inline-flex;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba($df-sky, 0.35);
+  background: rgba($df-sky, 0.1);
+  color: lighten($df-sky, 10%);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.df-cite-link {
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  white-space: nowrap;
+  span { display: inline-block; transition: transform .25s var(--df-ease); }
+  &:hover span { transform: translateX(3px); }
+}
+
+.df-carousel-controls[hidden] { display: none; }
+.df-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+.df-ctrl {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid rgba(#fff, 0.16);
+  background: rgba(#fff, 0.04);
+  color: $df-text;
+  font-size: 1.1rem;
+  transition: background-color .2s, border-color .2s, transform .2s var(--df-ease);
+  &:hover { background: rgba(#fff, 0.1); border-color: rgba(#fff, 0.32); }
+  &:active { transform: scale(0.94); }
+}
+.df-rotation {
+  background: $df-red;
+  border-color: $df-red;
+  color: #fff;
+  &:hover { background: lighten($df-red, 6%); border-color: lighten($df-red, 6%); }
+}
+
+.df-pickers { display: flex; align-items: center; gap: 0.1rem; margin-inline: 0.35rem; }
+.df-picker {
+  position: relative;
+  width: 2.6rem;
+  height: 2.75rem; // generous hit target around a thin bar
+  padding: 0;
+  border: 0;
+  background: none;
+  &::before, .df-picker-fill {
+    content: "";
+    position: absolute;
+    left: 0.3rem;
+    right: 0.3rem;
+    top: 50%;
+    height: 4px;
+    margin-top: -2px;
+    border-radius: 4px;
+  }
+  &::before { background: rgba(#fff, 0.18); transition: background-color .2s; }
+  &:hover::before { background: rgba(#fff, 0.35); }
+  .df-picker-fill {
+    background: $df-red-bright;
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+  &.is-active .df-picker-fill { transform: scaleX(1); }
+}
+// While auto-rotating, the active bar fills up over the slide interval
+.df-carousel.is-playing .df-picker.is-active .df-picker-fill {
+  animation: df-fill var(--df-interval, 8s) linear forwards;
+}
+.df-carousel.is-held .df-picker.is-active .df-picker-fill { animation-play-state: paused; }
+@keyframes df-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+// =============================================================================
+// About + awards
+// =============================================================================
+
+.df-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: start;
+
+  .df-split-main {
+    h2 { font-size: clamp(2rem, 4.2vw, 3.25rem); margin: 0.85rem 0 1.25rem; }
+    > p { color: rgba($df-text, 0.8); }
+  }
+}
+.df-split--faq { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); }
+.df-split--faq .df-split-main > p { color: $df-muted; }
+
+@media (max-width: 991.98px) {
+  .df-split, .df-split--faq { grid-template-columns: 1fr; }
+}
+
+.df-included {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid $df-border;
+  .df-included-label { color: $df-muted; margin-bottom: 0.85rem; display: flex; }
+  p { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+}
+.df-pill {
+  display: inline-flex;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid $df-border;
+  background: rgba(#fff, 0.04);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.df-awards { display: grid; gap: 0.85rem; margin-top: 1.25rem; }
+.df-award {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1rem;
+  align-items: start;
+  padding: 1.25rem 1.35rem;
+  border-radius: var(--df-radius);
+  border: 1px solid $df-border;
+  background: linear-gradient(180deg, rgba(#fff, 0.045), rgba(#fff, 0.015));
+  transition: border-color .3s, transform .3s var(--df-ease);
+  &:hover { border-color: rgba($df-red-bright, 0.45); transform: translateX(4px); }
+
+  > p:first-child { grid-row: span 2; margin: 0; }
+  .bi {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.8rem;
+    font-size: 1.25rem;
+    color: #fff;
+    background: linear-gradient(135deg, $df-red, darken($df-red, 18%));
+    box-shadow: 0 10px 24px -10px rgba($df-red, 0.9);
+  }
+  h4 { font-size: 1.08rem; margin: 0.1rem 0 0.3rem; font-stretch: 105%; }
+  p { margin: 0; color: $df-muted; font-size: 0.96rem; line-height: 1.5; }
+}
+
+// =============================================================================
+// The weekend: timeline, location, schedule
+// =============================================================================
+
+.df-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+
+  &::before { // connecting line through the day markers
+    content: "";
+    position: absolute;
+    top: 2.05rem;
+    left: 2rem;
+    right: 2rem;
+    height: 2px;
+    background: linear-gradient(90deg, $df-red, rgba($df-sandstone, 0.4), $df-sky);
+    opacity: 0.6;
+  }
+}
+
+.df-day {
+  position: relative;
+  padding: 1.5rem 1.5rem 1.6rem;
+  border-radius: var(--df-radius);
+  border: 1px solid $df-border;
+  background: $df-surface;
+
+  .df-day-label {
+    position: relative;
+    z-index: 1;
+    padding: 0.2rem 0.75rem 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: $df-surface;
+    border: 1px solid rgba($df-red-bright, 0.4);
+    &::before {
+      content: "";
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: $df-red-bright;
+      box-shadow: 0 0 12px $df-red-bright;
+    }
+  }
+  h4 { font-size: 1.3rem; margin: 1.1rem 0 0.5rem; }
+  p { color: $df-muted; margin: 0; font-size: 1rem; line-height: 1.6; }
+}
+.df-day:nth-child(2) .df-day-label { border-color: rgba($df-sandstone, 0.4); &::before { background: $df-sandstone; box-shadow: 0 0 12px rgba($df-sandstone, 0.8); } }
+.df-day:nth-child(3) .df-day-label { border-color: rgba($df-sky, 0.5); &::before { background: $df-sky; box-shadow: 0 0 12px $df-sky; } }
+.df-day:nth-child(2) .df-day-label { color: $df-sandstone; }
+.df-day:nth-child(3) .df-day-label { color: lighten($df-sky, 6%); }
+
+@media (max-width: 767.98px) {
+  .df-timeline { grid-template-columns: 1fr; &::before { display: none; } }
+}
+
+.df-logistics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+@media (max-width: 767.98px) { .df-logistics { grid-template-columns: 1fr; } }
+
+// When the detailed schedule is published, add `.df-card--wide` to its card
+.df-card--wide { grid-column: 1 / -1; }
+
+.df-card {
+  padding: 1.6rem 1.6rem 1.4rem;
+  border-radius: var(--df-radius);
+  border: 1px solid $df-border;
+  background: linear-gradient(180deg, rgba(#fff, 0.04), rgba(#fff, 0.01));
+
+  > p:first-child { margin: 0; }
+  .df-card-icon { font-size: 1.4rem; color: $df-red-bright; }
+  h3 { font-size: 1.35rem; margin: 0.8rem 0 0.5rem; }
+  p { color: $df-muted; }
+  p:last-child { margin-bottom: 0; }
+}
+
+// Schedule tables (callouts) once the schedule is filled in
+.callout {
+  background: $df-surface !important;
+  border-color: $df-border !important;
+  border-left: 4px solid $df-red !important;
+  border-radius: 0.75rem !important;
+}
+.callout .callout-title-container, .callout h2 { color: $df-text; }
+.table, table {
+  --bs-table-bg: transparent;
+  --bs-table-color: #{$df-text};
+  border-color: $df-border;
+  td, th { border-color: $df-border; }
+  td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; color: $df-sandstone; }
+}
+
+// =============================================================================
+// Organizing committee
+// =============================================================================
+
+.df-people {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 1.25rem;
+}
+
+.df-person {
+  position: relative;
+  margin: 0;
+  padding: 1.6rem 1.5rem 1.5rem;
+  border-radius: var(--df-radius);
+  border: 1px solid $df-border;
+  background: linear-gradient(180deg, rgba(#fff, 0.045), rgba(#fff, 0.015));
+  overflow: hidden;
+  transition: transform .35s var(--df-ease), border-color .35s, box-shadow .35s;
+
+  &::before { // short red rule, as in the sponsor packet's headings
+    content: "";
+    display: block;
+    width: 2.25rem;
+    height: 3px;
+    border-radius: 3px;
+    background: $df-red;
+    margin-bottom: 1.1rem;
+    transition: width .45s var(--df-ease);
+  }
+
+  &:hover, &:focus-within {
+    transform: translateY(-4px);
+    border-color: rgba(#fff, 0.2);
+    box-shadow: 0 30px 60px -34px rgba($df-red, 0.7);
+    &::before { width: 4rem; }
+  }
+}
+
+.df-person-name {
+  font-size: 1.3rem;
+  margin: 0 0 0.35rem;
+  font-stretch: 105%;
+}
+.df-person-role {
+  color: $df-muted;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0 0 1rem;
+}
+// keep the links row aligned across cards whose titles wrap differently
+.df-person { display: flex; flex-direction: column; }
+.df-person-text { flex: 1; display: flex; flex-direction: column; }
+.df-person-links {
+  margin-top: auto !important;
+  display: flex;
+  gap: 1.1rem;
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  a { text-decoration: none; }
+  a:hover { text-decoration: underline; }
+}
+
+// =============================================================================
+// FAQ accordion (royfrancis/accordion → Bootstrap accordion)
+// =============================================================================
+
+.quarto-accordion {
+  --bs-accordion-bg: transparent;
+  display: grid;
+  gap: 0.75rem;
+
+  .accordion-item {
+    border: 1px solid $df-border !important;
+    border-radius: 1rem !important;
+    background: $df-surface;
+    overflow: hidden;
+    transition: border-color .25s;
+    &:has(.accordion-button:not(.collapsed)) { border-color: rgba($df-red-bright, 0.45) !important; }
+  }
+  .accordion-button {
+    font-family: $df-font-display;
+    font-stretch: 105%;
+    font-weight: 700;
+    font-size: 1.08rem;
+    padding: 1.15rem 1.35rem;
+    background: transparent;
+    box-shadow: none;
+    &:not(.collapsed) { color: $df-text; background: rgba($df-red, 0.08); box-shadow: none; }
+  }
+  .accordion-body { color: rgba($df-text, 0.78); padding: 0.25rem 1.35rem 1.35rem; }
+  .accordion-button:not(.collapsed) + * .accordion-body,
+  .accordion-collapse .accordion-body { padding-top: 1rem; }
+}
+
+// =============================================================================
+// Blog listing cards
+// =============================================================================
+
+#listing-blog-listing {
+  .quarto-grid-item.card {
+    border-radius: var(--df-radius);
+    border: 1px solid $df-border;
+    background: $df-surface;
+    overflow: hidden;
+    transition: transform .35s var(--df-ease), border-color .35s, box-shadow .35s;
+    &:hover {
+      transform: translateY(-6px);
+      border-color: rgba(#fff, 0.2);
+      box-shadow: 0 30px 60px -30px rgba(#000, 0.9), 0 20px 40px -30px rgba($df-red, 0.6);
+    }
+  }
+  .quarto-grid-link { color: inherit; text-decoration: none; height: 100%; display: flex; flex-direction: column; }
+  .card-img-top { margin: 0; overflow: hidden; }
+  .card-img-top img {
+    width: 100%;
+    object-fit: cover;
+    transition: transform .6s var(--df-ease);
+  }
+  .quarto-grid-item:hover .card-img-top img { transform: scale(1.05); }
+  .card-body { padding: 1.25rem 1.35rem 0.5rem; }
+  .card-title.listing-title {
+    font-family: $df-font-display;
+    font-stretch: 105%;
+    font-weight: 800;
+    font-size: 1.2rem;
+    line-height: 1.3;
+    color: $df-text;
+    margin-bottom: 0.6rem;
+  }
+  .card-text, .listing-description { color: $df-muted; font-size: 0.96rem; line-height: 1.55; }
+  .card-footer, .listing-date, .listing-author {
+    color: $df-muted;
+    font-size: 0.85rem;
+    border-top: 0;
+    background: none;
+  }
+  .card-footer { padding: 0.25rem 1.35rem 1.25rem; }
+}
+
+// =============================================================================
+// Closing call to action
+// =============================================================================
+
+.df-section--cta { padding-top: clamp(3rem, 6vw, 5rem); }
+
+.df-final-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+  padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 5vw, 4rem);
+  border-radius: 2rem;
+  border: 1px solid rgba($df-red-bright, 0.3);
+  background:
+    radial-gradient(40rem 22rem at 50% 110%, rgba($df-red, 0.55), transparent 70%),
+    radial-gradient(30rem 16rem at 50% -20%, rgba($df-sky, 0.12), transparent 70%),
+    $df-surface;
+
+  .df-eyebrow { justify-content: center; }
+  .df-eyebrow::before { display: none; }
+  h2 { font-size: clamp(2.4rem, 6vw, 4.5rem); margin: 1rem 0 1rem; font-stretch: 112%; letter-spacing: -0.03em; }
+  p { color: rgba($df-text, 0.8); font-size: 1.15rem; }
+  p:last-child { margin: 2rem 0 0; }
+}
+.df-final-dots { // a field of dots echoing the logo
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgba(#fff, 0.16) 1.4px, transparent 1.6px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(60% 70% at 50% 100%, #000, transparent 75%);
+          mask-image: radial-gradient(60% 70% at 50% 100%, #000, transparent 75%);
+}
+
+// =============================================================================
+// Scroll reveal (only when JS is running; see _includes/head.html)
+// =============================================================================
+
+.df-js .df-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity .9s var(--df-ease), transform .9s var(--df-ease);
+}
+.df-js .df-reveal.is-visible { opacity: 1; transform: none; }
+.df-js .df-stats .df-reveal:nth-child(2) { transition-delay: .08s; }
+.df-js .df-stats .df-reveal:nth-child(3) { transition-delay: .16s; }
+.df-js .df-stats .df-reveal:nth-child(4) { transition-delay: .24s; }
+
+// Hero entrance
+.df-js .df-hero-copy > *, .df-js .df-hero-visual {
+  animation: df-rise 1s var(--df-ease) both;
+}
+.df-js .df-hero-copy > :nth-child(2) { animation-delay: .08s; }
+.df-js .df-hero-copy > :nth-child(3) { animation-delay: .16s; }
+.df-js .df-hero-copy > :nth-child(4) { animation-delay: .24s; }
+.df-js .df-hero-copy > :nth-child(n+5) { animation-delay: .32s; }
+.df-js .df-hero-visual { animation-delay: .2s; animation-duration: 1.2s; }
+@keyframes df-rise { from { opacity: 0; transform: translateY(22px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .df-js .df-reveal { opacity: 1; transform: none; }
+  .df-photo-card, .df-photo-badge { transform: none; }
+}
+
+// =============================================================================
+// Footer
+// =============================================================================
+
+.nav-footer {
+  padding-block: 1.75rem;
+  font-size: 0.88rem;
+  .nav-footer-left, .nav-footer-right { color: $df-muted; }
+  a { color: $df-text; }
+  img { opacity: 0.85; transition: opacity .2s; &:hover { opacity: 1; } }
+}
+
+// =============================================================================
+// Blog posts and other article pages
+// =============================================================================
+
+#quarto-content:not(:has(#hero)) { padding-top: 1.5rem; }
+
+#title-block-header {
+  margin-bottom: 2.5rem;
+  .title {
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    font-stretch: 108%;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+  .description, .subtitle { color: $df-muted; font-size: 1.2rem; line-height: 1.55; }
+  .quarto-title-meta-heading {
+    font-family: $df-font-display;
+    font-stretch: 125%;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    color: $df-red-bright;
+  }
+  .quarto-title-meta-contents { color: $df-text; }
+  .quarto-title-meta { border-top: 1px solid $df-border; padding-top: 1rem; margin-top: 1.25rem; }
+}
+
+main.content {
+  h2 { font-size: 1.85rem; border-bottom: 1px solid $df-border; padding-bottom: 0.4rem; margin-top: 2.5rem; }
+  h3 { font-size: 1.4rem; margin-top: 2rem; }
+  p, li { color: rgba($df-text, 0.88); }
+  hr { border-color: $df-border; opacity: 1; margin-block: 2.5rem; }
+  blockquote {
+    border-left: 3px solid $df-red;
+    padding: 0.5rem 0 0.5rem 1.25rem;
+    font-family: $df-font-serif;
+    font-style: italic;
+    color: $df-text;
+  }
+  figure img, p > img { border-radius: 1rem; }
+  .figure-caption, figcaption { color: $df-muted; font-size: 0.9rem; }
+}
+
+// Carousel extension used in blog galleries
+.carousel { border-radius: 1rem; overflow: hidden; }
+.carousel-caption { background: linear-gradient(0deg, rgba($df-bg, 0.85), transparent); left: 0; right: 0; bottom: 0; padding: 2rem 1.5rem 1.25rem; }
