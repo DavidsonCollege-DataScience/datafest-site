@@ -190,7 +190,7 @@ At the end of the weekend, each team has a few minutes to present its findings t
 #v(-4pt)
 #text(size: 7.5pt, fill: dc-gray-dark)[Left: a team presents its findings to the judges. Right: winners of the 2026 Best Use of External Data award.]
 #v(10pt)
-#text(size: 9pt, fill: dc-gray-dark)[#tbd[Sponsorships are processed through Davidson College. Payment, invoicing, and tax-deductibility details to be confirmed.]]
+#text(size: 9pt, fill: dc-gray-dark)[Sponsorships are processed through Davidson College. Contributions are tax-deductible, and payment and invoicing are handled through Davidson's Institutional Partnerships office.]
 #v(1fr)
 #block(width: 100%, inset: 12pt, fill: dc-sandstone, radius: 2pt)[
   #text(weight: 700)[Interested in a larger partnership?]
