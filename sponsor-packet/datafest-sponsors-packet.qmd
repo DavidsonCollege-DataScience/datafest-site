@@ -43,7 +43,7 @@ At the end of the weekend, each team has a few minutes to present its findings t
 #v(14pt)
 #pullquote(
   ["Another highlight was engaging with professionals and organizations such as Trane Technologies, Commence and Red Ventures. It was inspiring to see how data is used outside the classroom."],
-  [Eliezer Majambere '27],
+  [Eleiezer Majambere '27],
   [Bioinformatics major, DataFest 2026 participant],
 )
 #pagebreak()

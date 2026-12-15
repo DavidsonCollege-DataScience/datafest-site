@@ -1,6 +1,6 @@
 ---
 title: "From Uncertainty to Insight: How DataFest Transformed the Way I Understand Data"
-description: "Bioinformatics major Eliezer Majambere '27 reflects on cleaning messy datasets and collaborating with Trane Technologies at Davidson DataFest, in an article originally published by Davidson College News."
+description: "Bioinformatics major Eleiezer Majambere '27 reflects on cleaning messy datasets and collaborating with Trane Technologies at Davidson DataFest, in an article originally published by Davidson College News."
 image: img/datafest2026_groupphoto.jpg
 format: html
 lightbox: true
@@ -10,7 +10,7 @@ filters:
   - carousel
 ---
 
-DataFest at Davidson College is not just a competition, but also an opportunity to learn how to code, collaborate and use data to solve real-world problems. From cleaning messy datasets to collaborating with industry leaders like Trane Technologies, Bioinformatics major Eliezer Majambere ’27 reflects on his experience. 
+DataFest at Davidson College is not just a competition, but also an opportunity to learn how to code, collaborate and use data to solve real-world problems. From cleaning messy datasets to collaborating with industry leaders like Trane Technologies, Bioinformatics major Eleiezer Majambere ’27 reflects on his experience. 
 
 *The following article was written by Eleiezer Majambere '27 and originally published by [Davidson College News](https://www.davidson.edu/news/2026/05/21/uncertainty-insight-how-datafest-transformed-way-i-understand-data){target="_blank"} on May 21, 2026.*
 
