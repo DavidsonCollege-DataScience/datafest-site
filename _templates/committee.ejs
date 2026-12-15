@@ -1,18 +1,40 @@
 ```{=html}
-<ul class="df-people list" role="list">
-<% for (const item of items) { %>
-  <li class="df-person" <%= metadataAttrs(item) %>>
-    <div class="df-person-text">
-      <h3 class="df-person-name"><%= item.title %></h3>
-      <% if (item.role) { %><p class="df-person-role"><%= item.role %></p><% } %>
-      <% if (item.link || item.email) { %>
-      <p class="df-person-links">
-        <% if (item.link) { %><a href="<%- item.link %>">Profile<span class="visually-hidden"> of <%= item.title %></span> <span aria-hidden="true">&rarr;</span></a><% } %>
-        <% if (item.email) { %><a href="mailto:<%- item.email %>">Email<span class="visually-hidden"> <%= item.title %></span></a><% } %>
-      </p>
-      <% } %>
-    </div>
-  </li>
+<%
+  // Group people by `group` (Faculty, Staff, Students, in that order; any other
+  // group name follows them). Groups with nobody in them aren't shown. Within a
+  // group, people appear in the order they're listed in committee.yml.
+  const order = ["Faculty", "Staff", "Students"];
+  const groups = [];
+  for (const item of items) {
+    const label = item.group || "Faculty";
+    let g = groups.find(x => x.label === label);
+    if (!g) { g = { label, items: [] }; groups.push(g); }
+    g.items.push(item);
+  }
+  const rank = l => { const i = order.indexOf(l); return i === -1 ? order.length : i; };
+  groups.sort((a, b) => rank(a.label) - rank(b.label));
+%>
+<div class="df-people-groups list">
+<% for (const g of groups) { %>
+  <div class="df-people-group">
+    <h3 class="df-people-group-label"><%= g.label %></h3>
+    <ul class="df-people" role="list">
+    <% for (const item of g.items) { %>
+      <li class="df-person" <%= metadataAttrs(item) %>>
+        <div class="df-person-text">
+          <h4 class="df-person-name"><%= item.title %></h4>
+          <% if (item.role) { %><p class="df-person-role"><%= item.role %></p><% } %>
+          <% if (item.link || item.email) { %>
+          <p class="df-person-links">
+            <% if (item.link) { %><a href="<%- item.link %>">Profile<span class="visually-hidden"> of <%= item.title %></span> <span aria-hidden="true">&rarr;</span></a><% } %>
+            <% if (item.email) { %><a href="mailto:<%- item.email %>">Email<span class="visually-hidden"> <%= item.title %></span></a><% } %>
+          </p>
+          <% } %>
+        </div>
+      </li>
+    <% } %>
+    </ul>
+  </div>
 <% } %>
-</ul>
+</div>
 ```

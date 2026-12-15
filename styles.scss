@@ -1259,6 +1259,31 @@ h1.df-hero-title {
 // Organizing committee
 // =============================================================================
 
+.df-people-groups {
+  display: grid;
+  gap: clamp(2rem, 4vw, 2.75rem);
+}
+// group heading (Faculty / Staff / Students): small caps label + hairline,
+// matching the "Our campus partners" label below
+.df-people-group-label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 1.1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-stretch: 100%;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $df-muted;
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, $df-border, transparent);
+  }
+}
+
 .df-people {
   list-style: none;
   margin: 0;

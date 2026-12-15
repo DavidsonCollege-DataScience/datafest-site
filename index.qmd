@@ -460,7 +460,7 @@ Still curious? Email [Pete Benbow](mailto:{{< meta datafest.contact-email >}}) a
 
 ## Meet the organizing committee
 
-DataFest at Davidson is run by data science faculty, with support from across campus. Reach out to any of us with questions.
+Davidson DataFest is orchestrated by faculty, staff, and students from across campus. Reach out to any of us with questions.
 :::
 
 ::: {#committee-listing .df-reveal}

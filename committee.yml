@@ -1,24 +1,42 @@
 # Organizing committee shown on the home page (rendered by
-# _templates/committee.ejs), in the order listed here. Keep the list
-# alphabetical by last name, then first name.
+# _templates/committee.ejs). People are shown in groups, always in the order
+# Faculty, Staff, Students; a group with nobody in it isn't shown. Within each
+# group, keep people alphabetical by last name, then first name.
 #
 # Fields:
-#   title:  the person's name (Quarto listings call this field "title")
-#   role:   their position, as listed on their Davidson profile
+#   title:  the person's name (Quarto listings call this field "title");
+#           for students, add the class year, e.g. "Kara Niewoehner ’27"
+#   group:  Faculty, Staff, or Students
+#   role:   faculty/staff: their position, as listed on their Davidson profile;
+#           students: major(s) and minor(s)
 #   link:   optional profile page
-#   email:  optional; shows an Email link on the card
+#   email:  optional; shows an Email link on the card (leave off for students)
 #
-# Titles come from each person's davidson.edu/people profile.
+# Faculty and staff titles come from each person's davidson.edu/people profile.
+
+# ---- Faculty ----------------------------------------------------------------
 
 - title: "Prof. Pete Benbow"
+  group: Faculty
   role: "James B. Duke Assistant Professor of the Practice in Data Science"
   link: https://www.davidson.edu/people/pete-benbow
   email: pebenbow@davidson.edu
 
 - title: "Dr. Laurie Heyer"
+  group: Faculty
   role: "John T. Kimbrough Professor of Mathematics and Computer Science"
   link: https://www.davidson.edu/people/laurie-heyer
 
 - title: "Dr. Kevin Wang"
+  group: Faculty
   role: "Assistant Professor of Data Science"
   link: https://www.davidson.edu/people/kevin-wang
+
+# ---- Staff ------------------------------------------------------------------
+# (none confirmed yet)
+
+# ---- Students ---------------------------------------------------------------
+
+- title: "Kara Niewoehner ’27"
+  group: Students
+  role: "Mathematics major, Data Science minor"
