@@ -1,0 +1,31 @@
+<script>
+// Date-aware registration announcement (see `announcement:` in _quarto.yml).
+// Shows the first message whose data-until is still in the future and removes
+// the bar once every deadline has passed. Runs before Quarto's own
+// DOMContentLoaded handler, so the dismiss key is made per phase: closing the
+// early-registration message doesn't also hide the later "last call" one.
+(function () {
+  var bar = document.getElementById("quarto-announcement");
+  if (!bar) return;
+  var now = Date.now();
+  var current = null;
+  bar.querySelectorAll(".df-ann-msg").forEach(function (msg) {
+    var until = Date.parse(msg.getAttribute("data-until"));
+    if (!current && !(until <= now)) current = msg;
+    else msg.remove();
+  });
+  if (!current) { bar.remove(); return; }
+  current.classList.add("is-current");
+  bar.setAttribute("data-announcement-id",
+    bar.getAttribute("data-announcement-id") + "-" + current.getAttribute("data-phase"));
+  var close = bar.querySelector(".quarto-announcement-action");
+  if (close) {
+    close.setAttribute("role", "button");
+    close.setAttribute("tabindex", "0");
+    close.setAttribute("aria-label", "Dismiss announcement");
+    close.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); close.click(); }
+    });
+  }
+})();
+</script>

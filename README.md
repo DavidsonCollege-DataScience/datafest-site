@@ -15,6 +15,7 @@ Most yearly updates don't require touching the page layout:
 | What | Where |
 |---|---|
 | Event year, dates, location, registration link, contact email | `datafest:` block in `_quarto.yml` (the navbar's *Register now* link sits just below it) |
+| Registration deadlines bar (top of every page) | `announcement:` block in `_quarto.yml`. Each message carries a `data-until` time; `_includes/announcement.html` shows the first one that hasn't expired and removes the bar after the last deadline. Update the wording and dates each year. |
 | Countdown target (kickoff date and time) | `data-target` on `#df-countdown` in `index.qmd` |
 | Sponsor logos | `sponsors.yaml` (transparent PNGs in `img/sponsors/`; they're shown as white silhouettes). The "Thank you to our DataFest 2026 sponsors" label above them is in `index.qmd`; update its year when the logos change over. |
 | Campus partners (Davidson departments and offices) | `partners.yml` (shown as text under the organizing committee) |

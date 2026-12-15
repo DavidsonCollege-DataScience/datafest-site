@@ -35,12 +35,20 @@ website:
     center: |
       [![](img/davidson-wordmark-horizontal-lockup-white_sm.png){fig-alt="Davidson College" width="180"}](https://davidson.edu){target="_blank"}
     right: "Made with [Quarto](https://quarto.org)"
-  # announcement:
-  #   icon: info-circle
-  #   dismissable: false
-  #   content: "Early registration for DataFest is open until March 1!"
-  #   type: dark
-  #   position: below-navbar
+  # Registration announcement bar (every page). Each message shows until its
+  # data-until time, then _includes/announcement.html swaps in the next one;
+  # once every message has expired the bar removes itself. Deadlines are end
+  # of day Eastern, so data-until is midnight the following morning.
+  announcement:
+    dismissable: true
+    type: dark
+    position: above-navbar
+    content: >-
+      [[Early registration]{.df-ann-tag} closes **Monday, February 1**.
+      Register by then to guarantee your DataFest [T-shirt]{.text-nowrap}.
+      [Register now →](https://go.davidson.edu/datafest-registration){.df-ann-link}]{.df-ann-msg data-phase="early" data-until="2027-02-02T00:00:00-05:00"}
+      [[Last call]{.df-ann-tag} Registration for DataFest 2027 closes **Monday, March 1**.
+      [Register now →](https://go.davidson.edu/datafest-registration){.df-ann-link}]{.df-ann-msg data-phase="regular" data-until="2027-03-02T00:00:00-05:00"}
 
   navbar:
     title: false
@@ -72,6 +80,7 @@ format:
   html:
     theme: [darkly, styles.scss]
     include-in-header: _includes/head.html
+    include-after-body: _includes/announcement.html
     smooth-scroll: true
     # open links to other sites (anything outside site-url) in a new tab
     link-external-newwindow: true

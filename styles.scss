@@ -130,6 +130,90 @@ a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 }
 
 // =============================================================================
+// Announcement bar (registration deadlines; see _quarto.yml + _includes/announcement.html)
+// =============================================================================
+
+#quarto-announcement {
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.55rem 3rem;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid rgba($df-red-bright, 0.35);
+  background:
+    linear-gradient(90deg, rgba($df-red, 0.0), rgba($df-red, 0.28) 50%, rgba($df-red, 0.0)),
+    #170b0c;
+  color: $df-text;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-align: center;
+
+  .quarto-announcement-content { margin: 0; }
+  .quarto-announcement-content p { margin: 0; }
+  strong { color: #fff; font-weight: 700; }
+
+  .quarto-announcement-action {
+    position: absolute;
+    right: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    color: rgba($df-text, 0.7);
+    transition: color .2s, background-color .2s;
+    &:hover, &:focus-visible { color: #fff; background: rgba(#fff, 0.08); }
+  }
+}
+
+// Until the script picks a message, only the first shows (also the no-JS fallback).
+.df-ann-msg ~ .df-ann-msg { display: none; }
+.df-js .df-ann-msg { display: none; }
+.df-js .df-ann-msg.is-current { display: inline; }
+
+.df-ann-tag {
+  display: inline-block;
+  margin-right: 0.55rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: $df-red;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: 0.1em;
+}
+
+#quarto-announcement a.df-ann-link {
+  margin-left: 0.4rem;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba($df-red-bright, 0.8);
+  text-decoration-thickness: 2px;
+  white-space: nowrap;
+  &:hover { text-decoration-color: #fff; }
+}
+
+@media (max-width: 575.98px) {
+  #quarto-announcement { padding: 0.5rem 2.6rem 0.5rem 1rem; font-size: 0.82rem; text-align: left; }
+  #quarto-announcement .quarto-announcement-action { right: 0.4rem; }
+  // the pill costs a whole line on phones; plain bold lead-in instead
+  .df-ann-tag {
+    margin-right: 0; padding: 0; background: none;
+    font-size: inherit; font-weight: 700; letter-spacing: 0; text-transform: none; vertical-align: baseline;
+  }
+  .df-ann-msg[data-phase="regular"] .df-ann-tag::after { content: ":"; }
+}
+
+// =============================================================================
 // Navbar: glassy, sticky
 // =============================================================================
 
