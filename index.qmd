@@ -460,7 +460,7 @@ Still curious? Email [Pete Benbow](mailto:{{< meta datafest.contact-email >}}) a
 
 ## Meet the organizing committee
 
-Davidson DataFest is orchestrated by faculty, staff, and students from across campus. Reach out to any of us with questions.
+Davidson DataFest is orchestrated by faculty, staff, and students from across campus, bringing a diverse array of perspectives and talents to planning this headline event.
 :::
 
 ::: {#committee-listing .df-reveal}
