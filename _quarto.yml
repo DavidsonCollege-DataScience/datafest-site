@@ -16,7 +16,7 @@ datafest:
   year: "2027"
   dates: "March 19–21, 2027"
   location: "Davidson College, NC"
-  register-url: "https://forms.gle/tCDkfefZRxTFJRH79"
+  register-url: "https://go.davidson.edu/datafest-registration"
   contact-email: "pebenbow@davidson.edu"
 
 website:
@@ -59,7 +59,7 @@ website:
       - text: Blog
         href: index.qmd#blog
       - text: "<span class='df-nav-cta'>Register now</span>"
-        href: https://forms.gle/tCDkfefZRxTFJRH79
+        href: https://go.davidson.edu/datafest-registration
         target: _blank
       # - icon: rss
       #   href: index.xml
