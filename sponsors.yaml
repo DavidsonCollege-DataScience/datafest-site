@@ -1,5 +1,7 @@
-# Sponsors shown in the logo wall on the home page (rendered by
-# _templates/sponsors.ejs). Logos should be PNGs with transparent
+# Corporate sponsors shown in the logo wall on the home page (rendered by
+# _templates/sponsors.ejs). ASA is credited in the About section instead, and
+# Davidson offices and departments are listed as campus partners in
+# partners.yml. Logos should be PNGs with transparent
 # backgrounds: the site displays them as white silhouettes on the dark theme
 # and adds a glow on hover. Optional `scale` (default 1) nudges a logo's size
 # so that wide and square marks look balanced next to each other.
@@ -8,10 +10,6 @@
 # wordmark: if a logo has a symbol sticking out above or below its text (like
 # the Commence star), pad the opposite side with transparent space.
 # img/sponsors/commence.png is padded at the bottom for this reason.
-- title: "American Statistical Association"
-  path: "https://www.amstat.org/"
-  image: img/sponsors/asa.png
-  image-alt: "American Statistical Association (ASA) logo"
 - title: "Red Ventures"
   path: "https://www.redventures.com/"
   image: img/sponsors/red-ventures.png
@@ -26,7 +24,3 @@
   path: "https://www.tranetechnologies.com/"
   image: img/sponsors/trane.png
   image-alt: "Trane Technologies logo"
-- title: "Davidson Technology & Innovation"
-  path: "https://www.davidson.edu/offices-and-services/technology-innovation"
-  image: img/sponsors/davidson-ti.png
-  image-alt: "Davidson College Technology & Innovation logo"

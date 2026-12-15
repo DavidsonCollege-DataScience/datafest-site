@@ -1,0 +1,22 @@
+```{=html}
+<%
+  // Group entries by `group`, keeping the order in which groups first appear
+  const groups = [];
+  for (const item of items) {
+    const label = item.group || "With support from";
+    let g = groups.find(x => x.label === label);
+    if (!g) { g = { label, items: [] }; groups.push(g); }
+    g.items.push(item);
+  }
+%>
+<dl class="df-partners list">
+<% for (const g of groups) { %>
+  <div class="df-partners-row">
+    <dt><%= g.label %></dt>
+    <dd>
+    <% g.items.forEach((item, i) => { %><% if (i > 0) { %><span class="df-partners-sep" aria-hidden="true"> · </span><% } %><% if (item.link) { %><a href="<%- item.link %>"><%= item.title %></a><% } else { %><span><%= item.title %></span><% } %><% }) %>
+    </dd>
+  </div>
+<% } %>
+</dl>
+```

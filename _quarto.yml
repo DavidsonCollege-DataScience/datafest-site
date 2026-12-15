@@ -60,6 +60,7 @@ website:
         href: index.qmd#blog
       - text: "<span class='df-nav-cta'>Register now</span>"
         href: https://forms.gle/tCDkfefZRxTFJRH79
+        target: _blank
       # - icon: rss
       #   href: index.xml
     # tools:
@@ -72,3 +73,5 @@ format:
     theme: [darkly, styles.scss]
     include-in-header: _includes/head.html
     smooth-scroll: true
+    # open links to other sites (anything outside site-url) in a new tab
+    link-external-newwindow: true

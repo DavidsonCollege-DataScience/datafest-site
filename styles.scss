@@ -591,7 +591,9 @@ h1.df-hero-title {
 // =============================================================================
 
 .df-section--sponsors {
-  background: radial-gradient(50rem 24rem at 50% 0%, rgba($df-red, 0.08), transparent 70%);
+  // glow centered below the section's top edge so it fades in rather than
+  // starting with a visible seam
+  background: radial-gradient(52rem 20rem at 50% 14rem, rgba($df-red, 0.09), transparent 70%);
 }
 
 // "Thank you to our DataFest 2026 sponsors" label with a hairline after it
@@ -616,7 +618,9 @@ h1.df-hero-title {
   margin: 0 0 clamp(2.5rem, 5vw, 3.5rem);
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  // two across (2x2 with today's three sponsors plus "Your logo here");
+  // one per row on phones, below
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
 }
 .df-logo-cell { margin: 0; }
@@ -632,7 +636,7 @@ h1.df-hero-title {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 150px;
+  height: 170px;
   padding: 1.5rem;
   border-radius: var(--df-radius);
   border: 1px solid $df-border;
@@ -641,8 +645,8 @@ h1.df-hero-title {
   transition: transform .35s var(--df-ease), border-color .35s, background-color .35s, box-shadow .35s;
 
   img {
-    max-width: 72%;
-    max-height: calc(54px * var(--logo-scale, 1));
+    max-width: 62%;
+    max-height: calc(62px * var(--logo-scale, 1));
     width: auto;
     height: auto;
     object-fit: contain;
@@ -687,6 +691,45 @@ h1.df-hero-title {
   font-size: 1.8rem;
   line-height: 1;
   color: $df-red-bright;
+}
+
+// ---- Campus partners (text list under the organizing committee) ----
+.df-wall-label--partners { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+
+.df-partners {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+
+  .df-partners-row {
+    display: grid;
+    grid-template-columns: 13.5rem 1fr;
+    gap: 0.25rem 1.5rem;
+    align-items: baseline;
+  }
+  dt {
+    font-family: $df-font-display;
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: $df-muted;
+    white-space: nowrap;
+  }
+  dd { margin: 0; font-size: 1.05rem; line-height: 1.6; }
+  a {
+    color: $df-text;
+    text-decoration-color: rgba(#fff, 0.25);
+    &:hover { color: #fff; text-decoration-color: $df-red-bright; }
+  }
+  .df-partners-sep { color: $df-muted; padding-inline: 0.2rem; }
+}
+@media (max-width: 575.98px) {
+  .df-partners .df-partners-row { grid-template-columns: 1fr; }
+  // one name per line instead of a wrapped "·" list
+  .df-partners dd { display: flex; flex-direction: column; gap: 0.25rem; align-items: flex-start; }
+  .df-partners .df-partners-sep { display: none; }
 }
 
 // ---- Become a sponsor panel ----
@@ -954,6 +997,35 @@ h1.df-hero-title {
 
 @media (max-width: 991.98px) {
   .df-split, .df-split--faq { grid-template-columns: 1fr; }
+}
+
+// ASA credit: DataFest is an ASA program, so ASA is credited here rather
+// than in the sponsor logo wall
+.df-asa-credit {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1.25rem;
+  align-items: center;
+  margin-top: 1.75rem;
+  padding: 1.1rem 1.35rem;
+  border-radius: var(--df-radius);
+  border: 1px solid $df-border;
+  background: linear-gradient(180deg, rgba(#fff, 0.045), rgba(#fff, 0.015));
+
+  img {
+    display: block;
+    width: 5.5rem;
+    height: auto;
+    filter: brightness(0) invert(1);
+    opacity: 0.85;
+  }
+  p { margin: 0; color: rgba($df-text, 0.85); font-size: 1rem; line-height: 1.55; }
+  strong { color: $df-text; }
+  a { display: inline-block; margin-top: 0.35rem; font-weight: 600; font-size: 0.95rem; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+}
+@media (max-width: 575.98px) {
+  .df-asa-credit { grid-template-columns: 1fr; row-gap: 0.85rem; }
 }
 
 .df-included {

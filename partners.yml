@@ -1,0 +1,21 @@
+# Campus partners: the Davidson departments and offices behind DataFest,
+# shown as a text list under the organizing committee (rendered by
+# _templates/partners.ejs). Corporate sponsors go in sponsors.yaml instead.
+#
+# Fields:
+#   title:  the unit's official name
+#   group:  the label it's listed under. Entries that share a group are
+#           listed together, in the order the groups first appear.
+#   link:   optional page for the unit
+
+- title: "The Department of Data Science"
+  group: "Hosted by"
+  link: https://www.davidson.edu/academic-departments/data-science
+
+- title: "The John Crosland Jr. Center for Teaching and Learning"
+  group: "With support from"
+  link: https://www.davidson.edu/offices-and-services/center-teaching-and-learning
+
+- title: "Davidson College Technology & Innovation"
+  group: "With support from"
+  link: https://www.davidson.edu/offices-and-services/technology-innovation
