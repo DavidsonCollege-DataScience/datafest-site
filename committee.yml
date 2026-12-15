@@ -40,6 +40,10 @@
   role: "John Crosland Jr. Center for Teaching and Learning"
   link: https://www.davidson.edu/people/lauren-smith
 
+- title: "Michael Blackmon"
+  group: "Faculty & Staff"
+  role: "Davidson College Technology & Innovation"
+
 # ---- Students ---------------------------------------------------------------
 
 - title: "Kara Niewoehner ’27"
@@ -48,4 +52,4 @@
 
 - title: "Eleiezer Majambere ’27"
   group: Students
-  role: "Bioinformatics major"
+  role: "Bioinformatics major, Data Science minor"
