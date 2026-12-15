@@ -1,0 +1,105 @@
+---
+title: "Queen City DataFest 2027"
+subtitle: "A free, 48-hour data science competition for Charlotte-area undergraduates"
+kicker: "Calling all UNC Charlotte data scientists"
+event-dates: "March 19–21, 2027  ·  Davidson College, Davidson, NC"
+# datafest-group-crop.jpg is sponsor-packet/img/cover2-web.jpg
+# pre-cropped to the 8.5 x 2.0in hero frame so faces stay in view.
+# (Hyphens, not underscores: Pandoc escapes underscores in metadata paths.)
+hero-image: "img/datafest-group-crop.jpg"
+hero-alt: "Students and mentors pose under brick arches on the Davidson College campus"
+format: typst
+---
+
+<!--
+  One-page recruitment flyer for UNC Charlotte School of Data Science students.
+  Anything wrapped in #tbd[...] still needs to be confirmed. Set
+  `show-tbd = false` in typst-template.typ to drop the yellow highlighting.
+
+  The event name is still being decided. To change it, edit `title` above
+  and the `event` variable below.
+
+  The QR code comes from the tiaoma Typst package, which Typst downloads
+  the first time this file is rendered (needs internet once, then cached).
+-->
+
+```{=typst}
+#let event = "Queen City DataFest"
+#import "@preview/tiaoma:0.3.0": qrcode
+
+#lede[This spring, UNC Charlotte students join Davidson students for #event: one secret real-world dataset and 48 hours to find the story inside it. Bring a laptop; we'll cover the rest.]
+
+#grid(columns: (1fr,) * 4, column-gutter: 8pt,
+  stat[\$0][to participate, meals included],
+  stat[48][hours of hands-on analysis],
+  stat[1][secret dataset, shared nationwide],
+  stat[3][award categories judged by pros],
+)
+#v(8pt)
+
+#grid(columns: (1.1fr, 1fr), column-gutter: 22pt,
+  [
+    #section[Why you should come]
+    #reason[01][Real data, real-world practice][Every ASA DataFest site gets the same large, messy dataset, revealed at kickoff. It's the closest thing to a real analytics job you can do in a weekend.]
+    #v(3pt)
+    #reason[02][Meet Charlotte employers][Data scientists from sponsor companies serve as mentors and judges. Talk shop, get career advice, and make connections that can lead to internships.]
+    #v(3pt)
+    #reason[03][Build your portfolio][Leave with a finished analysis and presentation you can walk through in interviews, plus a shot at an award.]
+    #v(3pt)
+    #reason[04][Learn something new][Short workshops from faculty and guest speakers get you productive fast. Past topics include machine learning in Python, maps in R, and finding Census data.]
+  ],
+  [
+    #section[How the weekend works]
+    #day[Friday][Kickoff & data reveal][Meet the sponsors, get the dataset, and join your team.]
+    #v(1pt)
+    #day[Saturday][Analyze & get mentored][Clean, model, and visualize, with mentors on hand all day.]
+    #v(1pt)
+    #day[Sunday][Present & win][Pitch your findings to judges for Best Visualization, Best Use of External Data, and Best Insight.]
+    #v(6pt)
+    #block(width: 100%, height: 0.95in, clip: true, radius: 2pt,
+      image("img/rv-mentors.jpg", width: 100%, height: 100%, fit: "cover",
+        alt: "Mentors from Red Ventures talk with students at DataFest 2025"))
+    #v(-4pt)
+    #text(size: 7pt, fill: dc-gray-dark)[Red Ventures mentors talk with students at DataFest 2025. Photo: Red Ventures.]
+  ],
+)
+#v(6pt)
+
+#block(width: 100%, inset: (x: 12pt, y: 9pt), fill: dc-sandstone, radius: 2pt)[
+  #grid(columns: (auto, 1fr), column-gutter: 14pt, align: horizon,
+    text(weight: 700)[What's included],
+    text(size: 8.6pt)[Free registration #h(3pt)·#h(3pt) meals, snacks & coffee all weekend #h(3pt)·#h(3pt) event T-shirt #h(3pt)·#h(3pt) workshops #h(3pt)·#h(3pt) prizes & raffles #h(3pt)·#h(3pt) #tbd[transportation from UNC Charlotte]],
+  )
+]
+#v(4pt)
+
+#let logo(path, alt, h: 0.3in) = box(width: 100%, height: 0.36in,
+  align(center + horizon, image(path, width: 100%, height: h, fit: "contain", alt: alt)))
+#grid(columns: (auto, 1fr), column-gutter: 18pt, align: horizon,
+  eyebrow(color: dc-gray-dark, size: 7.5pt)[Past sponsors \ & mentors],
+  grid(columns: (1fr,) * 3, column-gutter: 30pt,
+    logo("img/RV-Logotype.png", "Red Ventures", h: 0.22in),
+    logo("img/commence_ai_logo_BIG.png", "Commence", h: 0.24in),
+    logo("img/trane-logo.png", "Trane Technologies", h: 0.24in),
+  ),
+)
+
+#v(1fr)
+#block(width: 100%, fill: dc-black, radius: 3pt, inset: (x: 16pt, y: 11pt), breakable: false)[
+  #set text(fill: white)
+  #grid(columns: (1fr, auto), column-gutter: 16pt, align: horizon,
+    [
+      #stack(spacing: 6pt,
+        eyebrow(color: white)[Interested? Let us know],
+        text(font: serif, weight: 700, size: 15pt, bottom-edge: "descender")[Every major. Every skill level. No team required.],
+        text(size: 8.6pt, fill: dc-gray3)[Scan the code to fill out a quick interest form. Come solo and we'll match you with a team, or sign up with friends. Questions? Contact Pete Benbow at #link("mailto:pebenbow@davidson.edu")[#text(fill: white)[pebenbow\@davidson.edu]] #tbd[or (UNC Charlotte SDS contact)].],
+      )
+    ],
+    stack(spacing: 5pt,
+      align(center, box(fill: white, inset: 4pt, radius: 2pt,
+        qrcode("https://go.davidson.edu/QueenCityDataFest", width: 0.72in))),
+      align(center, text(size: 6.8pt, fill: dc-gray3)[go.davidson.edu/ \ QueenCityDataFest]),
+    ),
+  )
+]
+```

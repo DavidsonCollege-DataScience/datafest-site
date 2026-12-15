@@ -1,5 +1,5 @@
 ---
-title: "Sponsor DataFest 2027"
+title: "Sponsorship Opportunities for DataFest 2027"
 subtitle: "A 48-hour data science competition at Davidson College"
 event-dates: "March 19–21, 2027  ·  Davidson, North Carolina"
 cover-image: "img/cover2-web.jpg"
@@ -24,10 +24,9 @@ At the end of the weekend, each team has a few minutes to present its findings t
 
 ```{=typst}
 #v(6pt)
-#grid(columns: (1fr, 1fr, 1fr, 1fr), column-gutter: 10pt,
+#grid(columns: (1fr, 1fr, 1fr), column-gutter: 10pt,
   stat[48][hours of hands-on analysis],
-  stat[#tbd[XX]][students participated in 2026],
-  stat[#tbd[XX]][majors represented],
+  stat[35][students participated in 2026],
   stat[3][award categories judged by professionals],
 )
 #v(10pt)
@@ -69,10 +68,10 @@ At the end of the weekend, each team has a few minutes to present its findings t
 ```{=typst}
 #grid(columns: (1fr, 1fr, 1fr, 1fr), column-gutter: 10pt,
   ..(
-    ([Meals & snacks], [Meals, coffee, and snacks for every participant all weekend]),
-    ([T-shirts & swag], [Event T-shirts carrying sponsor logos, name badges, and supplies]),
-    ([Prizes & awards], [Prizes for winning teams and raffles throughout the weekend]),
     ([Speakers & workshops], [Guest speakers and hands-on workshops for participants]),
+    ([Prizes & awards], [Prizes for winning teams and raffles throughout the weekend]),
+    ([T-shirts & swag], [Event T-shirts carrying sponsor logos, name badges, and supplies]),
+    ([Meals & snacks], [Meals, coffee, and snacks for every participant all weekend]),
   ).map(((t, b)) => block(width: 100%, inset: 10pt, fill: dc-gray1, radius: 2pt)[
     #text(weight: 700, size: 9.5pt, t) \
     #text(size: 8.5pt, fill: dc-gray-dark, b)
@@ -103,15 +102,14 @@ At the end of the weekend, each team has a few minutes to present its findings t
   tier-card("Silver", [\$1,000], [Get your team involved], accent: dc-gray10, (
     [Everything in Bronze],
     [Logo on the official DataFest T-shirt],
-    [Up to #tbd[2] employees as mentors or judges],
+    [Up to 2 employees as mentors or judges],
     [Recruiting table at the Friday kickoff],
   )),
   tier-card("Gold", [\$2,500], [Make DataFest yours], accent: dc-red, featured: true, (
     [Everything in Silver],
-    [Premier logo placement],
     [Kickoff remarks or tech talk],
     [Named award category],
-    [Up to #tbd[4] mentors or judges],
+    [Up to 4 mentors or judges],
     [Opt-in participant résumé book],
   )),
 )
@@ -136,11 +134,11 @@ At the end of the weekend, each team has a few minutes to present its findings t
   [Recognition at kickoff and awards ceremony], yes, yes, yes,
   [Social media thank-you], yes, yes, yes,
   [Logo on official DataFest T-shirt], no, yes, yes,
-  [Employees as mentors or judges], no, [#tbd[2]], [#tbd[4]],
+  [Employees as mentors or judges], no, [2], [4],
   [Recruiting table at kickoff], no, yes, yes,
   [Kickoff remarks or tech talk], no, no, yes,
   [Named award category], no, no, yes,
-  [Opt-in participant résumé book #tbd[(confirm)]], no, no, yes,
+  [Opt-in participant résumé book], no, no, yes,
   table.hline(stroke: 0.5pt + dc-gray3),
 )
 #v(10pt)
@@ -178,39 +176,39 @@ At the end of the weekend, each team has a few minutes to present its findings t
 ```{=typst}
 #grid(columns: (1fr, 1fr, 1fr), column-gutter: 18pt,
   step[Step 1][Reach out][Contact us to talk through which level fits your goals, or to design a custom package.],
-  step[Step 2][Commit by #tbd[Feb. 1]][Confirm your sponsorship by #tbd[February 1, 2027] so your logo can go on the T-shirt and signage.],
+  step[Step 2][Commit by Feb. 1][Confirm your sponsorship by February 1, 2027 so your logo can go on the T-shirt and signage.],
   step[Step 3][Join the weekend][We'll coordinate your mentors, judges, speakers, and recruiting table for March 19–21.],
 )
-#v(14pt)
+#v(8pt)
 #grid(columns: (1fr, 1fr), column-gutter: 10pt,
   ..(("img/presentation.jpg", "A DataFest team presents its findings to judges"),
-     ("img/award.jpg", "Winners of the Best Use of External Data award")).map(((p, a)) =>
-    block(width: 100%, height: 1.7in, clip: true, radius: 2pt,
+     // award-crop.jpg is img/award.jpg pre-cropped to this frame's shape,
+     // shifted up so the winners' heads aren't cut off
+     ("img/award-crop.jpg", "Winners of the Best Use of External Data award")).map(((p, a)) =>
+    block(width: 100%, height: 1.15in, clip: true, radius: 2pt,
       image(p, width: 100%, height: 100%, fit: "cover", alt: a))))
 #v(-4pt)
 #text(size: 7.5pt, fill: dc-gray-dark)[Left: a team presents its findings to the judges. Right: winners of the 2026 Best Use of External Data award.]
 #v(10pt)
 #text(size: 9pt, fill: dc-gray-dark)[#tbd[Sponsorships are processed through Davidson College. Payment, invoicing, and tax-deductibility details to be confirmed.]]
 #v(1fr)
-#block(width: 100%, fill: dc-black, radius: 3pt, inset: 22pt)[
+#block(width: 100%, inset: 12pt, fill: dc-sandstone, radius: 2pt)[
+  #text(weight: 700)[Interested in a larger partnership?]
+  Contact Helen Sturm at #link("mailto:hesturm@davidson.edu")[hesturm\@davidson.edu] to learn more about ways your organization can engage with Davidson's campus while meeting its goals.
+]
+#v(10pt)
+#block(width: 100%, fill: dc-black, radius: 3pt, inset: 18pt, breakable: false)[
   #set text(fill: white)
-  #grid(columns: (1fr, auto), column-gutter: 20pt, align: horizon,
-    [
-      #eyebrow(color: white)[Contact]
-      #v(2pt)
-      #text(font: serif, weight: 700, size: 20pt)[Pete Benbow]
-      #v(-8pt)
-      #text(size: 10pt, fill: dc-gray3)[James B. Duke Assistant Professor of the Practice \ Department of Data Science, Davidson College]
-      #v(4pt)
-      #text(size: 10pt)[
-        #link("mailto:pebenbow@davidson.edu")[#text(fill: white)[pebenbow\@davidson.edu]]
-        #h(6pt) · #h(6pt)
-        #link("https://go.davidson.edu/datafest")[#text(fill: white)[go.davidson.edu/datafest]]
-      ]
-    ],
-    block(width: 1.1in, height: 1.1in, fill: dc-red, radius: 2pt,
-      align(center + horizon, text(font: display, weight: 800, stretch: 125%,
-        size: 9pt, tracking: 0.08em, fill: white)[MARCH \ 19–21 \ 2027])),
-  )
+  #eyebrow(color: white)[Contact]
+  #v(2pt)
+  #text(font: serif, weight: 700, size: 20pt)[Pete Benbow]
+  #v(-8pt)
+  #text(size: 10pt, fill: dc-gray3)[James B. Duke Assistant Professor of the Practice \ Department of Data Science, Davidson College]
+  #v(4pt)
+  #text(size: 10pt)[
+    #link("mailto:pebenbow@davidson.edu")[#text(fill: white)[pebenbow\@davidson.edu]]
+    #h(6pt) · #h(6pt)
+    #link("https://go.davidson.edu/datafest")[#text(fill: white)[go.davidson.edu/datafest]]
+  ]
 ]
 ```

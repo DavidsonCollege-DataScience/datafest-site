@@ -158,12 +158,10 @@
     }
     #block(width: 100%, height: 8pt, fill: dc-red, above: 0pt, below: 0pt)
     #pad(x: 0.75in, top: 0.45in)[
-      #eyebrow[Sponsorship Opportunities]
-      #v(4pt)
-      #text(font: serif, weight: 700, size: 40pt, fill: dc-black, title)
+      #block(below: 0pt, text(font: serif, weight: 700, size: 34pt, fill: dc-black,
+        par(leading: 0.35em, title)))
       #if subtitle != none {
-        v(-10pt)
-        text(font: serif, size: 15pt, fill: dc-gray-dark, subtitle)
+        block(above: 14pt, text(font: serif, size: 15pt, fill: dc-gray-dark, subtitle))
       }
       #if event-dates != none {
         v(6pt)

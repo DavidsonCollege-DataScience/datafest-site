@@ -4,6 +4,7 @@ project:
   render:
     - "*.qmd"
     - "!sponsor-packet/"
+    - "!uncc-flyer/"
   resources: 
     - "google324d494f65537ec9.html"
 

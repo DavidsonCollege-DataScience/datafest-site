@@ -1,0 +1,13 @@
+# Standalone project for the UNC Charlotte student recruitment one-pager.
+#   quarto render uncc-flyer/queen-city-datafest-uncc.qmd
+# Brand colors and type helpers are imported from ../sponsor-packet/typst-template.typ.
+project:
+  type: default
+
+format:
+  typst:
+    papersize: us-letter
+    font-paths: [../sponsor-packet/fonts]
+    template-partials:
+      - typst-template.typ
+      - typst-show.typ
